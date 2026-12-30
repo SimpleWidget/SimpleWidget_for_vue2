@@ -15,7 +15,9 @@ export default Vue.extend({
   },
   data() {
     return {
-      currentDate: new Date()
+      // Vue 3 uses `ref(props.value || new Date())`; the `value` prop has to be
+      // honoured here as well.
+      currentDate: new Date(this.value || new Date())
     };
   },
   computed: {
@@ -47,6 +49,13 @@ export default Vue.extend({
         result.push(i);
       }
       return result;
+    }
+  },
+  watch: {
+    value(val: Date) {
+      if (val) {
+        this.currentDate = new Date(val);
+      }
     }
   },
   methods: {

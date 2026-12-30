@@ -18,17 +18,24 @@ export default Vue.extend({
       default: 0
     }
   },
-  inject: ['activeName', 'changeTab'],
+  inject: {
+    activeName: {
+      default: null
+    },
+    changeTab: {
+      default: null
+    }
+  },
   computed: {
     isActive(): boolean {
       const active = (this as any).activeName;
-      return active?.value === this.name;
+      return typeof active === 'function' ? active() === this.name : false;
     }
   },
   methods: {
     handleClick() {
       const changeTab = (this as any).changeTab;
-      if (changeTab) {
+      if (typeof changeTab === 'function') {
         changeTab(this.name);
       }
     }

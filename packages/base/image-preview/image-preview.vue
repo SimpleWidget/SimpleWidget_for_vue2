@@ -1,5 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
+import { moveToBody } from '../../utils/portal';
 
 interface ImagePreviewProps {
   src?: string;
@@ -18,6 +19,11 @@ export default Vue.extend({
       isShow: false as boolean
     };
   },
+  mounted() {
+    // Vue 2 has no `<teleport>`; the preview layer is relocated to `document.body`
+    // so that it covers the whole viewport.
+    moveToBody(this.$refs.previewRef as HTMLElement);
+  },
   methods: {
     open() {
       this.isShow = true;
@@ -32,14 +38,17 @@ export default Vue.extend({
 <template>
   <div class="sw-image-preview">
     <img v-if="src" :src="src" alt="" @click="open" style="cursor: pointer;" />
-    <teleport to="body">
-      <div v-if="isShow" class="sw-image-preview__mask" @click="close">
-        <div class="sw-image-preview__content">
-          <img :src="src" alt="" @click.stop />
-          <span class="sw-image-preview__close" @click="close">✕</span>
-        </div>
+    <div
+      v-show="isShow"
+      ref="previewRef"
+      class="sw-image-preview__mask"
+      @click="close"
+    >
+      <div class="sw-image-preview__content">
+        <img :src="src" alt="" @click.stop />
+        <span class="sw-image-preview__close" @click="close">✕</span>
       </div>
-    </teleport>
+    </div>
   </div>
 </template>
 

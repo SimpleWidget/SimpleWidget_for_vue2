@@ -5,6 +5,7 @@ interface TreeNodeProps {
   label: string;
   children?: any[];
   disabled?: boolean;
+  nodeKey?: string | number;
 }
 
 export default Vue.extend({
@@ -12,7 +13,7 @@ export default Vue.extend({
   props: {
     label: {
       type: String,
-      required: true
+      default: ''
     },
     children: {
       type: Array,
@@ -21,27 +22,90 @@ export default Vue.extend({
     disabled: {
       type: Boolean,
       default: false
+    },
+    nodeKey: {
+      type: [String, Number],
+      default: undefined
     }
   },
-  inject: ['tree'],
+  inject: {
+    tree: {
+      default: null
+    }
+  },
   computed: {
+    /**
+     * Same key rule as `STree`: an explicit `node-key` wins, otherwise the label
+     * is used. Both components therefore share one expansion/checked key space.
+     */
+    nodeIdentifier(): string {
+      return this.nodeKey !== undefined && this.nodeKey !== null
+        ? String(this.nodeKey)
+        : String(this.label);
+    },
     isExpanded(): boolean {
       const tree = (this as any).tree;
-      return tree?.expandedKeys?.value?.includes(this.label) || false;
+      return typeof tree?.isExpanded === 'function'
+        ? tree.isExpanded(this.nodeIdentifier)
+        : false;
+    },
+    isChecked(): boolean {
+      const tree = (this as any).tree;
+      return typeof tree?.isChecked === 'function'
+        ? tree.isChecked(this.nodeIdentifier)
+        : false;
+    },
+    showCheckbox(): boolean {
+      const tree = (this as any).tree;
+      return typeof tree?.showCheckbox === 'function' ? tree.showCheckbox() : false;
+    },
+    hasChildren(): boolean {
+      return !!(this.children && this.children.length) || !!this.$slots.default;
+    }
+  },
+  created() {
+    const tree = (this as any).tree;
+    if (typeof tree?.registerNode === 'function') {
+      tree.registerNode({
+        key: this.nodeIdentifier,
+        hasChildren: () => this.hasChildren,
+        expand: () => {
+          if (typeof tree?.expandKey === 'function') {
+            tree.expandKey(this.nodeIdentifier);
+          }
+        }
+      });
+    }
+  },
+  beforeDestroy() {
+    const tree = (this as any).tree;
+    if (typeof tree?.unregisterNode === 'function') {
+      tree.unregisterNode(this.nodeIdentifier);
     }
   },
   methods: {
     handleClick() {
+      if (this.disabled) return;
       const tree = (this as any).tree;
-      if (!this.disabled && tree) {
-        tree.handleSelect({ label: this.label, children: this.children });
+      if (typeof tree?.handleSelect === 'function') {
+        tree.handleSelect({
+          label: this.label,
+          key: this.nodeIdentifier,
+          children: this.children
+        });
       }
     },
     handleToggle(e: MouseEvent) {
       e.stopPropagation();
       const tree = (this as any).tree;
-      if (tree) {
-        tree.toggleExpand(this.label);
+      if (typeof tree?.toggleExpand === 'function') {
+        tree.toggleExpand(this.nodeIdentifier);
+      }
+    },
+    handleCheck(e: Event) {
+      const tree = (this as any).tree;
+      if (typeof tree?.handleCheck === 'function') {
+        tree.handleCheck(this.nodeIdentifier, e);
       }
     }
   }
@@ -52,14 +116,23 @@ export default Vue.extend({
   <div class="sw-tree__node">
     <div class="sw-tree__node-content" @click="handleClick">
       <span
-        v-if="children && children.length"
+        v-if="hasChildren"
         class="sw-tree__arrow"
         :class="{ 'sw-tree__arrow--expanded': isExpanded }"
         @click="handleToggle"
       >▶</span>
+      <label v-if="showCheckbox" class="sw-tree__checkbox" @click.stop>
+        <input
+          type="checkbox"
+          class="sw-tree__checkbox-input"
+          :checked="isChecked"
+          :disabled="disabled"
+          @change="handleCheck"
+        />
+      </label>
       <span class="sw-tree__label">{{ label }}</span>
     </div>
-    <div v-if="children && children.length && isExpanded" class="sw-tree__children">
+    <div v-if="hasChildren && isExpanded" class="sw-tree__children">
       <slot />
     </div>
   </div>

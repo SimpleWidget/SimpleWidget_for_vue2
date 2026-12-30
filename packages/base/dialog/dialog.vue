@@ -1,5 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
+import { moveToBody } from '../../utils/portal';
 
 interface DialogProps {
   visible: boolean;
@@ -61,6 +62,22 @@ export default Vue.extend({
       };
     }
   },
+  watch: {
+    appendToBody(val: boolean) {
+      if (val) {
+        this.$nextTick(() => {
+          moveToBody(this.$el as HTMLElement);
+        });
+      }
+    }
+  },
+  mounted() {
+    // Vue 2 has no `<teleport>`; the dialog root is relocated to `document.body`
+    // so that it is not affected by the overflow / stacking context of its parent.
+    if (this.appendToBody) {
+      moveToBody(this.$el as HTMLElement);
+    }
+  },
   methods: {
     maskClick() {
       if (this.maskClose) {
@@ -77,36 +94,34 @@ export default Vue.extend({
 </script>
 
 <template>
-  <teleport to="body" :disabled="!appendToBody">
-    <transition name="sw-dialog__trans">
-      <div v-show="visible" :class="dialogClasses">
-        <div v-if="showMask" class="sw-dialog__mask" @click="maskClick" />
-        <div class="sw-dialog__wrapper">
-          <transition name="sw-dialog__container-trans">
-            <div v-show="visible" class="sw-dialog__container" :style="width ? { width: typeof width === 'number' ? `${width}px` : width } : {}">
-              <header v-if="showHeader" class="sw-dialog__header">
-                <div class="sw-dialog__header-before">
-                  <slot name="headerBefore" />
-                </div>
-                <div class="sw-dialog__header-center">{{ title }}</div>
-                <div class="sw-dialog__header-after">
-                  <slot name="headerAfter">
-                    <span v-if="showCloseIcon" class="sw-dialog__close" @click="closeDialog">✕</span>
-                  </slot>
-                </div>
-              </header>
-              <section v-if="$slots.default" class="sw-dialog__body">
-                <slot />
-              </section>
-              <footer v-if="$slots.footer" class="sw-dialog__footer">
-                <slot name="footer" />
-              </footer>
-            </div>
-          </transition>
-        </div>
+  <transition name="sw-dialog__trans">
+    <div v-show="visible" :class="dialogClasses">
+      <div v-if="showMask" class="sw-dialog__mask" @click="maskClick" />
+      <div class="sw-dialog__wrapper">
+        <transition name="sw-dialog__container-trans">
+          <div v-show="visible" class="sw-dialog__container" :style="width ? { width: typeof width === 'number' ? `${width}px` : width } : {}">
+            <header v-if="showHeader" class="sw-dialog__header">
+              <div class="sw-dialog__header-before">
+                <slot name="headerBefore" />
+              </div>
+              <div class="sw-dialog__header-center">{{ title }}</div>
+              <div class="sw-dialog__header-after">
+                <slot name="headerAfter">
+                  <span v-if="showCloseIcon" class="sw-dialog__close" @click="closeDialog">✕</span>
+                </slot>
+              </div>
+            </header>
+            <section v-if="$slots.default" class="sw-dialog__body">
+              <slot />
+            </section>
+            <footer v-if="$slots.footer" class="sw-dialog__footer">
+              <slot name="footer" />
+            </footer>
+          </div>
+        </transition>
       </div>
-    </transition>
-  </teleport>
+    </div>
+  </transition>
 </template>
 
 <style lang="scss" scoped>

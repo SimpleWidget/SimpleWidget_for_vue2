@@ -3,9 +3,10 @@
     class="sw-button"
     :class="classes"
     :type="nativeType"
-    :disabled="disabled"
+    :disabled="disabled || loading"
     @click="$emit('click', $event)"
   >
+    <span v-if="loading" class="sw-button__loading" />
     <slot />
   </button>
 </template>
@@ -31,6 +32,10 @@ export default Vue.extend({
       default: 'button',
       validator: (val: string) => ['button', 'submit', 'reset'].includes(val)
     },
+    loading: {
+      type: Boolean,
+      default: false
+    },
     disabled: {
       type: Boolean,
       default: false
@@ -43,6 +48,7 @@ export default Vue.extend({
         this.size ? `sw-button-${this.size}` : '',
         {
           'sw-button-disabled': this.disabled,
+          'sw-button-loading': this.loading,
         },
       ];
     }

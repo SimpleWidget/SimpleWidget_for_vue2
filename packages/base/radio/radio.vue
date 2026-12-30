@@ -28,13 +28,28 @@ export default Vue.extend({
       default: false
     }
   },
-  inject: ['radioGroup'],
+  inject: {
+    radioGroup: {
+      default: null
+    }
+  },
   computed: {
     parentInject(): any {
       return (this as any).radioGroup || null;
     },
+    /**
+     * The value of the group this radio belongs to. The group keeps its own
+     * internal state, so the live value has to be read from the group instead
+     * of from its (possibly missing) `modelValue` prop.
+     */
     keyword(): string | number {
-      return this.parentInject?.modelValue ?? this.modelValue;
+      const group = this.parentInject;
+      if (group) {
+        const value =
+          group.localValue !== undefined ? group.localValue : group.modelValue;
+        return value === undefined ? (this.modelValue as string | number) : value;
+      }
+      return this.modelValue as string | number;
     },
     isActive(): boolean {
       return this.keyword === this.label;

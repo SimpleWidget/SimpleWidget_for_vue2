@@ -20,9 +20,13 @@ export default Vue.extend({
   },
   data() {
     return {
-      localValue: [...this.modelValue] as string[],
-      localDisabled: this.disabled
+      localValue: [...(this.modelValue || [])] as string[]
     };
+  },
+  watch: {
+    modelValue(val: string[]) {
+      this.localValue = [...(val || [])];
+    }
   },
   methods: {
     setChange(val: string[]) {
@@ -32,6 +36,8 @@ export default Vue.extend({
     }
   },
   provide(): any {
+    // The group instance itself is provided so that the children always read
+    // the *live* internal state instead of a snapshot taken at creation time.
     return {
       checkboxGroup: this
     };

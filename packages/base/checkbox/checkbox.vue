@@ -33,13 +33,28 @@ export default Vue.extend({
       default: true
     }
   },
-  inject: ['checkboxGroup'],
+  inject: {
+    checkboxGroup: {
+      default: null
+    }
+  },
   computed: {
     parentInject(): any {
       return (this as any).checkboxGroup || null;
     },
+    /**
+     * The value of the group this checkbox belongs to. The group keeps its own
+     * internal state, so the live value has to be read from the group instead
+     * of from its (possibly missing) `modelValue` prop.
+     */
     keyword(): boolean | string[] {
-      return this.parentInject?.modelValue ?? this.modelValue;
+      const group = this.parentInject;
+      if (group) {
+        const value =
+          group.localValue !== undefined ? group.localValue : group.modelValue;
+        return value === undefined ? (this.modelValue as boolean | string[]) : value;
+      }
+      return this.modelValue as boolean | string[];
     },
     isActive(): boolean {
       const value = this.keyword;

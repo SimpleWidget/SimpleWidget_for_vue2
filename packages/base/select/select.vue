@@ -10,6 +10,11 @@ interface SelectProps {
   size?: 'large' | 'middle' | 'small' | 'mini';
 }
 
+interface SelectOption {
+  value: string | number;
+  label: string;
+}
+
 export default Vue.extend({
   name: 'SSelect',
   props: {
@@ -33,6 +38,10 @@ export default Vue.extend({
       type: Boolean,
       default: false
     },
+    filterPlaceholder: {
+      type: String,
+      default: '请输入关键字'
+    },
     size: {
       type: String,
       default: 'middle',
@@ -43,7 +52,8 @@ export default Vue.extend({
     return {
       visible: false as boolean,
       filterText: '' as string,
-      selectedLabel: '' as string
+      selectedLabel: '' as string,
+      options: [] as SelectOption[]
     };
   },
   computed: {
@@ -58,18 +68,69 @@ export default Vue.extend({
       return this.clearable && !!this.modelValue && !this.disabled;
     }
   },
+  watch: {
+    modelValue() {
+      this.syncSelectedLabel();
+    },
+    visible(val: boolean) {
+      if (val && this.filterable) {
+        this.$nextTick(() => {
+          (this.$refs.filterInput as HTMLInputElement | undefined)?.focus();
+        });
+      }
+    }
+  },
   provide() {
+    // Vue 2 evaluates `provide()` exactly once, so every piece of state that
+    // can change at runtime is exposed as a getter.
     return {
       select: {
         props: this.$props,
-        visible: this.visible,
-        filterText: this.filterText,
-        selectedLabel: this.selectedLabel,
-        handleOptionClick: this.handleOptionClick
+        visible: () => this.visible,
+        filterText: () => this.filterText,
+        selectedLabel: () => this.selectedLabel,
+        handleOptionClick: (value: string | number, label: string) =>
+          this.handleOptionClick(value, label),
+        registerOption: (value: string | number, label: string) =>
+          this.registerOption(value, label),
+        unregisterOption: (value: string | number) => this.unregisterOption(value)
       }
     };
   },
+  mounted() {
+    document.addEventListener('click', this.handleClickOutside);
+    // Options register themselves while they are created, so the label of the
+    // currently selected value can only be resolved once mounting is done.
+    this.syncSelectedLabel();
+  },
+  beforeDestroy() {
+    document.removeEventListener('click', this.handleClickOutside);
+  },
   methods: {
+    findLabel(value: string | number): string {
+      const found = this.options.find(item => item.value === value);
+      return found ? found.label : '';
+    },
+    syncSelectedLabel() {
+      const label = this.findLabel(this.modelValue);
+      if (label) {
+        this.selectedLabel = label;
+      }
+    },
+    registerOption(value: string | number, label: string) {
+      const index = this.options.findIndex(item => item.value === value);
+      if (index > -1) {
+        this.options.splice(index, 1, { value, label });
+      } else {
+        this.options.push({ value, label });
+      }
+    },
+    unregisterOption(value: string | number) {
+      const index = this.options.findIndex(item => item.value === value);
+      if (index > -1) {
+        this.options.splice(index, 1);
+      }
+    },
     handleOptionClick(value: string | number, label: string) {
       this.$emit('update:modelValue', value);
       this.$emit('change', value);
@@ -82,6 +143,26 @@ export default Vue.extend({
       this.visible = !this.visible;
       this.$emit('visibleChange', this.visible);
     },
+    handleFilterInput(e: Event) {
+      const target = e.target as HTMLInputElement;
+      this.filterText = target.value;
+    },
+    handleFocus() {
+      // When the component is filterable the filter input reports the focus
+      // events instead, so that they are not emitted twice.
+      if (this.filterable) return;
+      this.$emit('focus');
+    },
+    handleBlur() {
+      if (this.filterable) return;
+      this.$emit('blur');
+    },
+    handleFilterFocus() {
+      this.$emit('focus');
+    },
+    handleFilterBlur() {
+      this.$emit('blur');
+    },
     handleClear(e: Event) {
       e.stopPropagation();
       this.$emit('update:modelValue', '');
@@ -90,18 +171,12 @@ export default Vue.extend({
     },
     handleClickOutside(e: MouseEvent) {
       const target = e.target as Node;
-      const selectEl = (this.$el as HTMLElement);
+      const selectEl = this.$el as HTMLElement;
       if (this.visible && !selectEl.contains(target)) {
         this.visible = false;
         this.$emit('visibleChange', false);
       }
     }
-  },
-  mounted() {
-    document.addEventListener('click', this.handleClickOutside);
-  },
-  beforeDestroy() {
-    document.removeEventListener('click', this.handleClickOutside);
   }
 });
 </script>
@@ -111,7 +186,13 @@ export default Vue.extend({
     class="sw-select"
     :class="[`sw-select--${size}`, { 'sw-select--disabled': disabled, 'sw-select--open': visible }]"
   >
-    <div class="sw-select__wrapper" @click="toggle">
+    <div
+      class="sw-select__wrapper"
+      tabindex="0"
+      @click="toggle"
+      @focus="handleFocus"
+      @blur="handleBlur"
+    >
       <span class="sw-select__value">
         <slot v-if="$slots.prefix" name="prefix" />
         <span
@@ -134,6 +215,18 @@ export default Vue.extend({
     </div>
     <transition name="sw-select">
       <div v-if="visible" class="sw-select__dropdown">
+        <div v-if="filterable" class="sw-select__filter" @click.stop>
+          <input
+            ref="filterInput"
+            class="sw-select__filter-input"
+            type="text"
+            :value="filterText"
+            :placeholder="filterPlaceholder"
+            @input="handleFilterInput"
+            @focus="handleFilterFocus"
+            @blur="handleFilterBlur"
+          />
+        </div>
         <slot />
       </div>
     </transition>

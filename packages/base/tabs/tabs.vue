@@ -36,9 +36,11 @@ export default Vue.extend({
     }
   },
   provide(): any {
+    // Vue 2 evaluates `provide()` exactly once, so anything that has to stay in
+    // sync with the component state must be exposed as a getter.
     return {
-      activeName: { value: this.activeName },
-      changeTab: this.changeTab
+      activeName: () => this.activeName,
+      changeTab: (name: string | number) => this.changeTab(name)
     };
   }
 });

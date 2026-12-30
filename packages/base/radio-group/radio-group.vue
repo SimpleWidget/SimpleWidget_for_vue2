@@ -20,9 +20,13 @@ export default Vue.extend({
   },
   data() {
     return {
-      localValue: this.modelValue,
-      localDisabled: this.disabled
+      localValue: this.modelValue
     };
+  },
+  watch: {
+    modelValue(val: string | number) {
+      this.localValue = val;
+    }
   },
   methods: {
     setChange(val: string | number) {
@@ -32,6 +36,8 @@ export default Vue.extend({
     }
   },
   provide(): any {
+    // The group instance itself is provided so that the children always read
+    // the *live* internal state instead of a snapshot taken at creation time.
     return {
       radioGroup: this
     };
