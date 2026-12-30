@@ -1,17 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-type FightingType = 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
-
-interface RippleProps {
-  ripplesColor?: string;
-  duration?: number;
-  type?: FightingType;
-  disabled?: boolean;
-  startOpacity?: number;
-  endOpacity?: number;
-}
-
 export default Vue.extend({
   name: 'SRipple',
   props: {

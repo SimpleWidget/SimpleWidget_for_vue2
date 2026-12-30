@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CheckboxGroupProps {
-  modelValue?: string[];
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SCheckboxGroup',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

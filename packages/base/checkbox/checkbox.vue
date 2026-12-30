@@ -1,14 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CheckboxProps {
-  modelValue?: boolean | string[];
-  label?: string | number | boolean;
-  disabled?: boolean;
-  border?: boolean;
-  showLabel?: boolean;
-}
-
 export default Vue.extend({
   name: 'SCheckbox',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

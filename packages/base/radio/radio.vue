@@ -1,13 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface RadioProps {
-  modelValue?: string | number;
-  label?: string | number;
-  disabled?: boolean;
-  border?: boolean;
-}
-
 export default Vue.extend({
   name: 'SRadio',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

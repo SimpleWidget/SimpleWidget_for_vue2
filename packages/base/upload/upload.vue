@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface UploadProps {
-  accept?: string;
-  multiple?: boolean;
-  limit?: number;
-}
-
 function revoke(url: string) {
   if (url && url.indexOf('blob:') === 0 && typeof URL.revokeObjectURL === 'function') {
     URL.revokeObjectURL(url);

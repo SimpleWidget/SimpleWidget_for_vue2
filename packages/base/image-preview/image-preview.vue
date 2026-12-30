@@ -2,10 +2,6 @@
 import Vue from 'vue';
 import { moveToBody } from '../../utils/portal';
 
-interface ImagePreviewProps {
-  src?: string;
-}
-
 export default Vue.extend({
   name: 'SImagePreview',
   props: {

@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface DropdownItemProps {
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SDropdownItem',
   props: {

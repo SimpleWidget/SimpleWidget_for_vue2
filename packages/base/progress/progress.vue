@@ -1,14 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface ProgressProps {
-  percentage?: number;
-  type?: 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
-  height?: string | number;
-  showText?: boolean;
-  stripe?: boolean;
-}
-
 export default Vue.extend({
   name: 'SProgress',
   props: {

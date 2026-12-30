@@ -1,21 +1,8 @@
 import { mount } from '@vue/test-utils';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import SWatermark from '../packages/base/watermark/watermark.vue';
 import SInfiniteScrolling from '../packages/base/infinite-scrolling/infinite-scrolling.vue';
 import SBackTop from '../packages/base/back-top/back-top.vue';
-
-beforeAll(() => {
-  // jsdom has no canvas implementation.
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
-    font: '',
-    fillStyle: '',
-    rotate: vi.fn(),
-    fillText: vi.fn()
-  } as any);
-  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(
-    'data:image/png;base64,'
-  );
-});
 
 describe('SWatermark', () => {
   it('renders the content', () => {

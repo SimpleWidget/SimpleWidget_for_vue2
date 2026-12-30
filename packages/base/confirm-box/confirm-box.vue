@@ -3,17 +3,6 @@ import Vue, { PropType } from 'vue';
 import SButton from '../button/button.vue';
 import { moveToBody } from '../../utils/portal';
 
-interface ConfirmBoxProps {
-  show?: boolean;
-  title?: string;
-  content?: string;
-  confirmText?: string;
-  cancelText?: string;
-  onConfirm?: () => void | Promise<void>;
-  onCancel?: () => void | Promise<void>;
-  onClose?: () => void;
-}
-
 export default Vue.extend({
   name: 'SConfirmBox',
   components: { SButton },

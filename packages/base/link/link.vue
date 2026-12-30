@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-type LinkType = 'primary' | 'success' | 'warning' | 'danger' | 'info';
-type LinkUnderline = 'always' | 'hover' | 'never';
-
-interface LinkProps {
-  type?: LinkType;
-  underline?: LinkUnderline;
-  disabled?: boolean;
-  href?: string;
-}
 
 export default Vue.extend({
   name: 'SLink',

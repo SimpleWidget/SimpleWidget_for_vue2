@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface FormProps {
-  model?: Record<string, any>;
-  labelWidth?: string | number;
-  labelPosition?: 'left' | 'top';
-}
-
 export default Vue.extend({
   name: 'SForm',
   props: {

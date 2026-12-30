@@ -14,6 +14,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     include: ['tests/**/*.spec.ts'],
+    setupFiles: ['tests/setup.ts'],
     server: {
       deps: {
         inline: ['@vue/test-utils']

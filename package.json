@@ -62,7 +62,7 @@
     "build": "pnpm run build:demo && pnpm run build:lib && pnpm run build:types",
     "build:demo": "vite build --config vite.config.ts",
     "build:lib": "vite build --config vite.config.ts --mode lib",
-    "build:types": "vue-tsc --declaration --emitDeclarationOnly --outDir dist/types",
+    "build:types": "vue-tsc -p tsconfig.build.json",
     "preview": "vite preview --config vite.config.ts",
     "test": "vitest",
     "test:run": "vitest run",

@@ -2,18 +2,6 @@
 import Vue from 'vue';
 import { moveToBody } from '../../utils/portal';
 
-interface DialogProps {
-  visible: boolean;
-  title?: string;
-  width?: string | number;
-  fullscreen?: boolean;
-  showMask?: boolean;
-  maskClose?: boolean;
-  appendToBody?: boolean;
-  showHeader?: boolean;
-  showCloseIcon?: boolean;
-}
-
 export default Vue.extend({
   name: 'SDialog',
   props: {

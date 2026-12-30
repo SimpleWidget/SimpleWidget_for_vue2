@@ -1,33 +1,6 @@
 <script lang="ts">
 import Vue, { PropType } from 'vue';
 
-interface InputProps {
-  modelValue?: string | number;
-  type?: 'text' | 'password' | 'number';
-  size?: 'large' | 'middle' | 'small' | 'mini';
-  disabled?: boolean;
-  readonly?: boolean;
-  autofocus?: boolean;
-  name?: string;
-  placeholder?: string;
-  clear?: boolean;
-  showPassword?: boolean;
-  search?: boolean;
-  maxLength?: number;
-  max?: number;
-  min?: number;
-  icon?: string;
-  width?: string | number;
-  height?: string | number;
-  onInput?: (val: string | number) => void;
-  onChange?: (val: string | number) => void;
-  onFocus?: (e: FocusEvent) => void;
-  onBlur?: (e: FocusEvent) => void;
-  onEnter?: (e: KeyboardEvent) => void;
-  onSearch?: (val: string | number) => void;
-  onClear?: () => void;
-}
-
 export default Vue.extend({
   name: 'SInput',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

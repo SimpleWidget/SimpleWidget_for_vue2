@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface DropdownProps {
-  trigger?: 'hover' | 'click';
-}
-
 export default Vue.extend({
   name: 'SDropdown',
   props: {

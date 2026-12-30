@@ -1,16 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface ImageProps {
-  src?: string;
-  alt?: string;
-  width?: string | number;
-  height?: string | number;
-  fit?: 'cover' | 'contain' | 'fill' | 'none';
-  round?: boolean;
-  block?: boolean;
-}
-
 export default Vue.extend({
   name: 'SImage',
   props: {

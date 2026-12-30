@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface BackTopProps {
-  target?: string;
-  visibleHeight?: number;
-  top?: number;
-}
-
 export default Vue.extend({
   name: 'SBackTop',
   props: {

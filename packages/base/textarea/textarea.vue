@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface TextareaProps {
-  modelValue?: string;
-  placeholder?: string;
-  disabled?: boolean;
-  rows?: number;
-  maxlength?: number;
-  showCount?: boolean;
-}
-
 export default Vue.extend({
   name: 'STextarea',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

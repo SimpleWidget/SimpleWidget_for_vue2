@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface TabsItemProps {
-  label: string;
-  name?: string | number;
-}
-
 export default Vue.extend({
   name: 'STabsItem',
   props: {

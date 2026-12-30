@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface FormItemProps {
-  label?: string;
-  prop?: string;
-}
-
 export default Vue.extend({
   name: 'SFormItem',
   props: {

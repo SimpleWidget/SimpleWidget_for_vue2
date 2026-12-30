@@ -1,14 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface SkeletonProps {
-  variant?: 'text' | 'circular' | 'rectangular';
-  width?: string | number;
-  height?: string | number;
-  lines?: number;
-  active?: boolean;
-}
-
 export default Vue.extend({
   name: 'SSkeleton',
   props: {

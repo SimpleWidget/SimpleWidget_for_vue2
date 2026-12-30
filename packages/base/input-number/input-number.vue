@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface InputNumberProps {
-  value?: number;
-  min?: number;
-  max?: number;
-  step?: number;
-  disabled?: boolean;
-  size?: 'large' | 'middle' | 'small' | 'mini';
-}
-
 export default Vue.extend({
   name: 'SInputNumber',
   props: {

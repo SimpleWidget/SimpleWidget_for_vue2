@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface StepsProps {
-  current?: number;
-}
-
 export default Vue.extend({
   name: 'SSteps',
   props: {

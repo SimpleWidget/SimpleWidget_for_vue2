@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface MenuProps {
-  mode?: 'horizontal' | 'vertical';
-  defaultActive?: string;
-}
-
 export default Vue.extend({
   name: 'SMenu',
   props: {

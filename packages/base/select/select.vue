@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface SelectProps {
-  modelValue?: string | number;
-  placeholder?: string;
-  disabled?: boolean;
-  clearable?: boolean;
-  filterable?: boolean;
-  size?: 'large' | 'middle' | 'small' | 'mini';
-}
-
 export interface SelectOption {
   value: string | number;
   label: string;

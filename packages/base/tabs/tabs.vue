@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface TabsProps {
-  modelValue?: string | number;
-}
-
 export default Vue.extend({
   name: 'STabs',
   // Vue 2 binds `v-model` to the `value` prop and the `input` event by

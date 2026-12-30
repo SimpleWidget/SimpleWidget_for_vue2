@@ -2,11 +2,6 @@
 import Vue from 'vue';
 import SInput from '../input/input.vue';
 
-interface DatePickerProps {
-  value?: string;
-  placeholder?: string;
-}
-
 export default Vue.extend({
   name: 'SDatePicker',
   components: { SInput },

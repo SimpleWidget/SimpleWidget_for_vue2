@@ -1,13 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface TreeNodeProps {
-  label: string;
-  children?: any[];
-  disabled?: boolean;
-  nodeKey?: string | number;
-}
-
 export default Vue.extend({
   name: 'STreeNode',
   props: {

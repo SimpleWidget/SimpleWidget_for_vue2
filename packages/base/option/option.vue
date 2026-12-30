@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface OptionProps {
-  value?: string | number;
-  label?: string;
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SOption',
   props: {

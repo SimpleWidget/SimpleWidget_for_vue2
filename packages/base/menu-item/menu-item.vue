@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface MenuItemProps {
-  index?: string;
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SMenuItem',
   props: {

@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface StepsItemProps {
-  title: string;
-  description?: string;
-  status?: 'wait' | 'active' | 'finish' | 'error';
-}
-
 let stepsItemUid = 0;
 
 export default Vue.extend({

@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CardProps {
-  title?: string;
-  round?: boolean;
-  padding?: string | number;
-  shadow?: 'hover' | 'always';
-  close?: boolean;
-  titleBold?: boolean;
-}
-
 export default Vue.extend({
   name: 'SCard',
   props: {

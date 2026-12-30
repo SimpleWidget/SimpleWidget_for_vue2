@@ -70,6 +70,9 @@ import { SWatermark } from './base/watermark/index';
 import '../theme/font/sw-icons.css';
 import '../theme/icon.css';
 
+export { showMessage } from './base/message/index';
+export { showNotification } from './base/notification/index';
+
 export {
   SAlert,
   SAvatar,

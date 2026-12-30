@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CountDownProps {
-  time?: number;
-  format?: string;
-  autoStart?: boolean;
-}
-
 export default Vue.extend({
   name: 'SCountDown',
   props: {

@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue, { PropOptions } from 'vue';
 
-interface AvatarProps {
-  src?: string;
-  alt?: string;
-  size?: 'large' | 'middle' | 'small' | 'mini' | number;
-  round?: boolean;
-  fit?: 'cover' | 'contain' | 'fill' | 'none';
-  text?: string;
-}
-
 export default Vue.extend({
   name: 'SAvatar',
   props: {

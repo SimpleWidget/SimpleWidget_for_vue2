@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface WatermarkProps {
-  text?: string;
-  gap?: number;
-}
-
 export default Vue.extend({
   name: 'SWatermark',
   props: {

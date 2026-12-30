@@ -14,14 +14,6 @@ export interface RegisteredNode {
   expand: () => void;
 }
 
-interface TreeProps {
-  data?: TreeNodeData[];
-  showCheckbox?: boolean;
-  defaultExpandAll?: boolean;
-  checkedKeys?: string[];
-  onCheck?: (keys: string[]) => void;
-}
-
 export default Vue.extend({
   name: 'STree',
   props: {

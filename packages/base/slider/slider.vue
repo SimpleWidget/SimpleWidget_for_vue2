@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface SliderProps {
-  modelValue?: number;
-  min?: number;
-  max?: number;
-  step?: number;
-  disabled?: boolean;
-  showInput?: boolean;
-}
-
 export default Vue.extend({
   name: 'SSlider',
   props: {

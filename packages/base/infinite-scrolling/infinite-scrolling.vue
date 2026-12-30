@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface InfiniteScrollingProps {
-  distance?: number;
-}
-
 export default Vue.extend({
   name: 'SInfiniteScrolling',
   props: {

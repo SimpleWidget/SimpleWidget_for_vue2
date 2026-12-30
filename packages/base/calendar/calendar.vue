@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CalendarProps {
-  value?: Date;
-}
-
 export default Vue.extend({
   name: 'SCalendar',
   props: {
