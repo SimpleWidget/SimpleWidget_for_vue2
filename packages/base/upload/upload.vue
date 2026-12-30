@@ -38,7 +38,7 @@ export default Vue.extend({
     isLimitReached(): boolean {
       return this.limit > 0 && this.fileList.length >= this.limit;
     },
-    classList(): (string | object)[] {
+    classList(): Record<string, boolean> {
       return {
         'sw-upload--limit': this.isLimitReached
       };

@@ -1,5 +1,5 @@
 <script lang="ts">
-import Vue from 'vue';
+import Vue, { PropOptions } from 'vue';
 
 interface AvatarProps {
   src?: string;
@@ -33,7 +33,7 @@ export default Vue.extend({
       type: String,
       default: 'cover',
       validator: (val: string) => ['cover', 'contain', 'fill', 'none'].includes(val)
-    },
+    } as PropOptions<'cover' | 'contain' | 'fill' | 'none'>,
     text: {
       type: String,
       default: ''

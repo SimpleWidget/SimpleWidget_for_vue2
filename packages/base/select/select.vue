@@ -10,13 +10,20 @@ interface SelectProps {
   size?: 'large' | 'middle' | 'small' | 'mini';
 }
 
-interface SelectOption {
+export interface SelectOption {
   value: string | number;
   label: string;
 }
 
 export default Vue.extend({
   name: 'SSelect',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [String, Number],

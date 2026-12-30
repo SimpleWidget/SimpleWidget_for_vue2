@@ -44,14 +44,21 @@ export default Vue.extend({
 </script>
 
 <template>
-  <div
-    :class="['sw-tabs__nav-item', { 'sw-tabs__nav-item--active': isActive }]"
-    @click="handleClick"
-  >
-    {{ label }}
-  </div>
-  <div v-if="isActive" class="sw-tabs__panel sw-tabs__panel--active">
-    <slot />
+  <!--
+    Vue 2 requires a single root element, so the navigation item and the panel
+    are wrapped. The wrapper uses `display: contents`, the layout of the
+    navigation is therefore not changed.
+  -->
+  <div class="sw-tabs__wrapper">
+    <div
+      :class="['sw-tabs__nav-item', { 'sw-tabs__nav-item--active': isActive }]"
+      @click="handleClick"
+    >
+      {{ label }}
+    </div>
+    <div v-if="isActive" class="sw-tabs__panel sw-tabs__panel--active">
+      <slot />
+    </div>
   </div>
 </template>
 

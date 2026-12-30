@@ -12,7 +12,7 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue';
+import Vue, { PropOptions } from 'vue';
 
 export default Vue.extend({
   name: 'SButton',
@@ -31,7 +31,7 @@ export default Vue.extend({
       type: String,
       default: 'button',
       validator: (val: string) => ['button', 'submit', 'reset'].includes(val)
-    },
+    } as PropOptions<'button' | 'submit' | 'reset'>,
     loading: {
       type: Boolean,
       default: false

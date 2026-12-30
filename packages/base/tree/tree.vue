@@ -1,14 +1,14 @@
 <script lang="ts">
 import Vue, { PropType } from 'vue';
 
-interface TreeNodeData {
+export interface TreeNodeData {
   label?: string;
   key?: string | number;
   children?: TreeNodeData[];
   disabled?: boolean;
 }
 
-interface RegisteredNode {
+export interface RegisteredNode {
   key: string;
   hasChildren: () => boolean;
   expand: () => void;
@@ -162,6 +162,7 @@ export default Vue.extend({
 
 <template>
   <div class="sw-tree">
+    <!-- The nodes of the `data` prop ... -->
     <div v-for="(node, index) in data" :key="index" class="sw-tree__node">
       <div class="sw-tree__node-content" @click="handleSelect(node)">
         <span
@@ -201,6 +202,9 @@ export default Vue.extend({
         </div>
       </div>
     </div>
+
+    <!-- ... and the nodes that are passed as the default slot. -->
+    <slot />
   </div>
 </template>
 

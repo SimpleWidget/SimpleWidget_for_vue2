@@ -27,7 +27,9 @@ export interface ShowNotificationOptions {
 export function showNotification(options: ShowNotificationOptions): void {
   if (typeof document === 'undefined') return;
 
-  if (!notificationContainer) {
+  // The container is cached, but it is recreated when it was removed from
+  // the document in the meantime.
+  if (!notificationContainer || !notificationContainer.isConnected) {
     notificationContainer = document.createElement('div');
     notificationContainer.className = 'sw-notification-container';
     document.body.appendChild(notificationContainer);

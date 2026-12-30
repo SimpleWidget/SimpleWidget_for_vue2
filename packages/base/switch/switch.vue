@@ -10,6 +10,13 @@ interface SwitchProps {
 
 export default Vue.extend({
   name: 'SSwitch',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: Boolean,

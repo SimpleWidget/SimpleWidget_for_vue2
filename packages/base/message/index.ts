@@ -26,7 +26,9 @@ export interface ShowMessageOptions {
 export function showMessage(options: ShowMessageOptions): void {
   if (typeof document === 'undefined') return;
 
-  if (!messageContainer) {
+  // The container is cached, but it is recreated when it was removed from
+  // the document in the meantime.
+  if (!messageContainer || !messageContainer.isConnected) {
     messageContainer = document.createElement('div');
     messageContainer.className = 'sw-message-container';
     document.body.appendChild(messageContainer);

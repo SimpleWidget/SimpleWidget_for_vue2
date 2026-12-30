@@ -11,6 +11,13 @@ interface CheckboxProps {
 
 export default Vue.extend({
   name: 'SCheckbox',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [Boolean, Array],
@@ -65,6 +72,13 @@ export default Vue.extend({
     },
     isDisabled(): boolean {
       return this.disabled || !!(this.parentInject?.disabled);
+    },
+    getClasses(): object {
+      return {
+        'sw-checkbox--checked': this.isActive,
+        'sw-checkbox--disabled': this.isDisabled,
+        'sw-checkbox--border': this.border,
+      };
     }
   },
   methods: {
@@ -86,13 +100,6 @@ export default Vue.extend({
         this.$emit('change', target.checked);
       }
     },
-    getClasses(): object {
-      return {
-        'sw-checkbox--checked': this.isActive,
-        'sw-checkbox--disabled': this.isDisabled,
-        'sw-checkbox--border': this.border,
-      };
-    }
   }
 });
 </script>

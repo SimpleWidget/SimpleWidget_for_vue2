@@ -34,7 +34,7 @@ export default Vue.extend({
     }
   },
   computed: {
-    classes(): string[] {
+    classes(): (string | Record<string, boolean>)[] {
       return [
         `sw-link--${this.type}`,
         `sw-link--underline-${this.underline}`,

@@ -11,6 +11,13 @@ interface PaginationProps {
 
 export default Vue.extend({
   name: 'SPagination',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'current',
+    event: 'update:current'
+  },
   props: {
     total: {
       type: Number,
