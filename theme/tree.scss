@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-tree {
   &__node {
     &-content {
@@ -27,8 +29,22 @@
   }
 
   &__checkbox {
+    display: inline-flex;
+    align-items: center;
     margin-right: 8px;
-    color: #666;
+    cursor: pointer;
+
+    &-input {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: $primary;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
   }
 
   &__label {

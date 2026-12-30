@@ -42,6 +42,23 @@ $buttonSize: (
   white-space: nowrap;
   vertical-align: middle;
 
+  &__loading {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: sw-button-loading 0.8s linear infinite;
+    vertical-align: middle;
+  }
+
+  &-loading {
+    cursor: wait;
+    opacity: 0.8;
+  }
+
   // 不同尺寸
   @for $i from 1 through length($buttonSize) {
     $item: nth($buttonSize, $i);
@@ -91,5 +108,14 @@ $buttonSize: (
         cursor: not-allowed;
       }
     }
+  }
+}
+@keyframes sw-button-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }

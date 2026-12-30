@@ -55,6 +55,21 @@
     }
   }
 
+  &--limit {
+    .sw-upload__trigger {
+      cursor: not-allowed;
+      opacity: 0.5;
+
+      &:hover {
+        border-color: #d0d0d0;
+      }
+    }
+
+    .sw-upload__tip {
+      color: #999;
+    }
+  }
+
   &__remove {
     position: absolute;
     top: 0;

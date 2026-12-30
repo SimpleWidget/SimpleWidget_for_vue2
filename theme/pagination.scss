@@ -27,6 +27,17 @@
     }
   }
 
+  &__size {
+    height: 32px;
+    padding: 0 6px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    font-size: 14px;
+  }
+
   &__pages {
     display: flex;
     gap: 4px;
