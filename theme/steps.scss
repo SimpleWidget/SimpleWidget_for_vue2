@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-steps {
   display: flex;
   align-items: center;
@@ -20,36 +22,36 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #e0e0e0;
-    color: #fff;
+    background: $hoverDefault;
+    color: $white;
     font-size: 12px;
     flex-shrink: 0;
 
     &--active {
-      background: #2d5af1;
+      background: $primary;
     }
 
     &--finish {
-      background: #52b35e;
+      background: $success;
     }
 
     &--error {
-      background: #ff0200;
+      background: $danger;
     }
   }
 
   &__line {
     flex: 1;
     height: 2px;
-    background: #e0e0e0;
+    background: $hoverDefault;
     margin: 0 8px;
 
     &--active {
-      background: #2d5af1;
+      background: $primary;
     }
 
     &--finish {
-      background: #52b35e;
+      background: $success;
     }
   }
 
@@ -59,7 +61,7 @@
 
   &__title {
     font-size: 14px;
-    color: #333;
+    color: $fontDefault;
     font-weight: 500;
   }
 

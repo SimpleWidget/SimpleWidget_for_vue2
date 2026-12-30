@@ -47,14 +47,5 @@ export default Vue.extend({
 </template>
 
 <style lang="scss" scoped>
-.sw-infinite-scrolling {
-  overflow-y: auto;
-  height: 300px;
-
-  &__loading {
-    padding: 20px;
-    text-align: center;
-    color: #999;
-  }
-}
+@import '../../../theme/infinite-scrolling.scss';
 </style>

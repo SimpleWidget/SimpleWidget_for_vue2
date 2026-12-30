@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:map";
+
 @import './common/base.scss';
 
 // 不同大小
@@ -60,27 +63,27 @@ $buttonSize: (
   }
 
   // 不同尺寸
-  @for $i from 1 through length($buttonSize) {
-    $item: nth($buttonSize, $i);
-    &.sw-button-#{nth($item, 1)} {
-      height: nth($item, 2);
-      padding: 0 nth($item, 4);
-      line-height: nth($item, 2);
-      font-size: nth($item, 3);
+  @for $i from 1 through list.length($buttonSize) {
+    $item: list.nth($buttonSize, $i);
+    &.sw-button-#{list.nth($item, 1)} {
+      height: list.nth($item, 2);
+      padding: 0 list.nth($item, 4);
+      line-height: list.nth($item, 2);
+      font-size: list.nth($item, 3);
     }
   }
 
-  @for $i from 1 through length($allTypeColorList) {
-    $item: nth($allTypeColorList, $i);
+  @for $i from 1 through list.length($allTypeColorList) {
+    $item: list.nth($allTypeColorList, $i);
     // 不同类型
-    &.sw-button-#{map-get($item, name)} {
-      background: map-get($item, default);
-      color: map-get($item, defaultTextColor);
+    &.sw-button-#{map.get($item, name)} {
+      background: map.get($item, default);
+      color: map.get($item, defaultTextColor);
       &:hover {
-        background: map-get($item, defaultHover);
+        background: map.get($item, defaultHover);
       }
       &:active {
-        background: map-get($item, defaultActive);
+        background: map.get($item, defaultActive);
       }
       // 禁用状态
       &.sw-button-disabled {
@@ -92,18 +95,18 @@ $buttonSize: (
     // 文字按钮
     &.sw-button-text {
       background: none;
-      color: map-get($item, lightTextColor);
+      color: map.get($item, lightTextColor);
       &:hover {
         background: $default;
       }
       &:active {
-        background: darken($default, 5%);
+        background: $activeDefault;
       }
       // 文字按钮禁用状态
       &.sw-button-disabled:hover {
-        background: #fff;
-        color: map-get($item, lightTextColor);
-        border: 1px solid map-get($item, lightTextColor);
+        background: $white;
+        color: map.get($item, lightTextColor);
+        border: 1px solid map.get($item, lightTextColor);
         opacity: 0.5;
         cursor: not-allowed;
       }

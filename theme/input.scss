@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:map";
+
 @import './common/base.scss';
 
 $inputSize: (
@@ -33,7 +36,7 @@ $inputSize: (
     height: 100%;
     transition: 0.3s;
     border: 1px solid #dcdfe6;
-    background: #fff;
+    background: $white;
     border-radius: $basicRadiusSize;
 
     &:focus-within {
@@ -66,7 +69,7 @@ $inputSize: (
   }
 
   &__icon {
-    color: #909399;
+    color: $info;
     font-size: 14px;
   }
 
@@ -122,10 +125,10 @@ $inputSize: (
 
   // 不同尺寸
   @each $item in $inputSize {
-    $name: map-get($item, name);
+    $name: map.get($item, name);
     &.sw-input-#{$name} {
-      height: map-get($item, height);
-      font-size: map-get($item, fontSize);
+      height: map.get($item, height);
+      font-size: map.get($item, fontSize);
 
       .sw-input__wrapper {
         height: 100%;

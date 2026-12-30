@@ -7,8 +7,8 @@
   &__content {
     position: absolute;
     padding: 6px 10px;
-    background: #333;
-    color: #fff;
+    background: $fontDefault;
+    color: $white;
     font-size: 12px;
     border-radius: $basicRadiusSize;
     white-space: nowrap;
@@ -37,7 +37,7 @@
         bottom: 100%;
         left: 50%;
         transform: translateX(-50%);
-        border-bottom-color: #333;
+        border-bottom-color: $fontDefault;
       }
     }
   }
@@ -53,7 +53,7 @@
       top: 100%;
       left: 50%;
       transform: translateX(-50%);
-      border-top-color: #333;
+      border-top-color: $fontDefault;
     }
   }
 
@@ -68,7 +68,7 @@
       left: 100%;
       top: 50%;
       transform: translateY(-50%);
-      border-left-color: #333;
+      border-left-color: $fontDefault;
     }
   }
 
@@ -83,7 +83,7 @@
       right: 100%;
       top: 50%;
       transform: translateY(-50%);
-      border-right-color: #333;
+      border-right-color: $fontDefault;
     }
   }
 
@@ -94,12 +94,12 @@
 
   // Bright theme
   &--bright .sw-tooltip__content {
-    background: #fff;
-    color: #333;
+    background: $white;
+    color: $fontDefault;
     border: 1px solid $default;
 
     &::after {
-      border-bottom-color: #fff;
+      border-bottom-color: $white;
     }
   }
 

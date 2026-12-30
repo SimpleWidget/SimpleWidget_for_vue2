@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-dialog {
   position: fixed;
   inset: 0;
@@ -21,7 +23,7 @@
     align-items: center;
 
     .sw-dialog__container {
-      background-color: #fff;
+      background-color: $white;
       display: flex;
       flex-direction: column;
       border-radius: 6px;

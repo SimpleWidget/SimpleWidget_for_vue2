@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-notification {
   position: fixed;
   padding: 13px 20px;
@@ -11,7 +13,7 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   transition: all 0.4s ease-out;
   z-index: var(--notification-z-index, 4000);
-  background: var(--notification-background, #fff);
+  background: var(--notification-background, $white);
   color: var(--notification-color);
 
   &.sw-notification__round {
@@ -81,28 +83,28 @@
   }
 
   &__default {
-    --notification-background: #f0f0f0;
-    --notification-color: #333;
+    --notification-background: $default;
+    --notification-color: $fontDefault;
   }
 
   &__primary {
-    --notification-background: #2d5af1;
-    --notification-color: #fff;
+    --notification-background: $primary;
+    --notification-color: $white;
   }
 
   &__success {
-    --notification-background: #52b35e;
-    --notification-color: #fff;
+    --notification-background: $success;
+    --notification-color: $white;
   }
 
   &__danger {
-    --notification-background: #ff0200;
-    --notification-color: #fff;
+    --notification-background: $danger;
+    --notification-color: $white;
   }
 
   &__warning {
-    --notification-background: #fcc202;
-    --notification-color: #333;
+    --notification-background: $warning;
+    --notification-color: $fontDefault;
   }
 
   &-fade-right-enter-active,

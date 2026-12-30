@@ -12,7 +12,7 @@
   max-width: 500px;
   transition: all 0.4s ease-out;
   z-index: var(--message-z-index, 4000);
-  background: var(--message-background, #fff);
+  background: var(--message-background, $white);
   color: var(--message-color);
 
   &.sw-message__round {
@@ -64,28 +64,28 @@
   }
 
   &__default {
-    --message-background: #f0f0f0;
-    --message-color: #333;
+    --message-background: $default;
+    --message-color: $fontDefault;
   }
 
   &__primary {
-    --message-background: #2d5af1;
-    --message-color: #fff;
+    --message-background: $primary;
+    --message-color: $white;
   }
 
   &__success {
-    --message-background: #52b35e;
-    --message-color: #fff;
+    --message-background: $success;
+    --message-color: $white;
   }
 
   &__danger {
-    --message-background: #ff0200;
-    --message-color: #fff;
+    --message-background: $danger;
+    --message-color: $white;
   }
 
   &__warning {
-    --message-background: #fcc202;
-    --message-color: #333;
+    --message-background: $warning;
+    --message-color: $fontDefault;
   }
 
   &-fade-top-enter-active,

@@ -15,7 +15,3 @@ export default Vue.extend({
 <template>
   <i :class="'sw-icon-' + name" />
 </template>
-
-<style lang="scss" scoped>
-@import '../../../theme/icon.scss';
-</style>

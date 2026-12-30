@@ -12,7 +12,7 @@
     padding: 8px 12px;
     font-size: 14px;
     color: $fontDefault;
-    background: #fff;
+    background: $white;
     resize: vertical;
     outline: none;
     transition: border-color 0.3s, box-shadow 0.3s;
@@ -28,7 +28,7 @@
     }
 
     &:hover:not(:focus):not(:disabled) {
-      border-color: darken($default, 10%);
+      border-color: $activeDefault;
     }
   }
 
@@ -38,7 +38,7 @@
     right: 8px;
     font-size: 12px;
     color: #999;
-    background: #fff;
+    background: $white;
     padding: 0 2px;
   }
 

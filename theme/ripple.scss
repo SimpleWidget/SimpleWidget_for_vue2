@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-ripple {
   position: relative;
   overflow: hidden;
@@ -8,7 +10,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #f0f0f0;
+    background: $default;
     transform: translate(-50%, -50%) scale(0);
     animation: sw-ripple-animation var(--sw-ripple-duration, 0.4s) ease-out;
     pointer-events: none;

@@ -1,10 +1,12 @@
+@import './common/base.scss';
+
 .sw-progress {
   position: relative;
   width: 100%;
 
   &__container {
     width: 100%;
-    background: var(--progress-background, #e0e0e0);
+    background: var(--progress-background, $hoverDefault);
     border-radius: var(--progress-border-radius, 4px);
     overflow: hidden;
   }
@@ -34,23 +36,23 @@
   }
 
   &__default &__bar {
-    background: var(--progress-color, #e0e0e0);
+    background: var(--progress-color, $hoverDefault);
   }
 
   &__primary &__bar {
-    background: var(--progress-color, #2d5af1);
+    background: var(--progress-color, $primary);
   }
 
   &__success &__bar {
-    background: var(--progress-color, #52b35e);
+    background: var(--progress-color, $success);
   }
 
   &__danger &__bar {
-    background: var(--progress-color, #ff0200);
+    background: var(--progress-color, $danger);
   }
 
   &__warning &__bar {
-    background: var(--progress-color, #fcc202);
+    background: var(--progress-color, $warning);
   }
 
   &__info &__bar {

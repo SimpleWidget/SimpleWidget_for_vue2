@@ -50,8 +50,5 @@ export default Vue.extend({
 </template>
 
 <style lang="scss" scoped>
-.sw-watermark {
-  width: 100%;
-  min-height: 200px;
-}
+@import '../../../theme/watermark.scss';
 </style>
