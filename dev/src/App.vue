@@ -220,7 +220,7 @@
       :show.sync="confirmVisible"
       title="Are you sure?"
       content="This action cannot be undone."
-      @confirm="onConfirm"
+      :on-confirm="onConfirm"
     />
 
     <h3>Watermark · InfiniteScrolling · BackTop</h3>
