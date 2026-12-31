@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import STree from '../packages/base/tree/tree.vue';
 import STreeNode from '../packages/base/tree-node/tree-node.vue';
 
@@ -43,10 +43,61 @@ describe('STree', () => {
     expect(wrapper.find('.sw-tree__children').exists()).toBe(true);
   });
 
-  it('renders a real checkbox and reports the checked keys', async () => {
-    const onCheck = vi.fn();
+  it('emits toggle with the key and the new state', async () => {
+    const wrapper = mount(STree, { propsData: { data } });
+
+    await wrapper.find('.sw-tree__arrow').trigger('click');
+
+    expect(wrapper.emitted('toggle')).toEqual([['Parent', true]]);
+
+    await wrapper.find('.sw-tree__arrow').trigger('click');
+
+    expect(wrapper.emitted('toggle')).toEqual([
+      ['Parent', true],
+      ['Parent', false]
+    ]);
+  });
+
+  it('emits update:expandedKeys when a node is toggled', async () => {
+    const wrapper = mount(STree, { propsData: { data } });
+
+    await wrapper.find('.sw-tree__arrow').trigger('click');
+
+    expect(wrapper.emitted('update:expandedKeys')).toEqual([[['Parent']]]);
+  });
+
+  it('expands the nodes of the expandedKeys prop', async () => {
     const wrapper = mount(STree, {
-      propsData: { data, showCheckbox: true, onCheck }
+      propsData: { data, expandedKeys: ['Parent'] }
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find('.sw-tree__children').exists()).toBe(true);
+  });
+
+  it('expands the nodes of the defaultExpandedKeys prop', async () => {
+    const wrapper = mount(STree, {
+      propsData: { data, defaultExpandedKeys: ['Parent'] }
+    });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find('.sw-tree__children').exists()).toBe(true);
+  });
+
+  it('follows the expandedKeys prop when it changes', async () => {
+    const wrapper = mount(STree, {
+      propsData: { data, expandedKeys: [] }
+    });
+
+    await wrapper.setProps({ expandedKeys: ['Parent'] });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find('.sw-tree__children').exists()).toBe(true);
+  });
+
+  it('renders a real checkbox and emits check with the node and the state', async () => {
+    const wrapper = mount(STree, {
+      propsData: { data, showCheckbox: true }
     });
 
     const checkboxes = wrapper.findAll('.sw-tree__checkbox-input');
@@ -55,9 +106,65 @@ describe('STree', () => {
 
     await checkboxes.at(0).setChecked();
 
-    expect(onCheck).toHaveBeenCalledTimes(1);
-    expect(onCheck.mock.calls[0][0]).toEqual(['Parent']);
     expect(wrapper.emitted('check')).toBeTruthy();
+    const [node, checked] = wrapper.emitted('check')![0] as [
+      { label: string },
+      boolean
+    ];
+    expect(node.label).toBe('Parent');
+    expect(checked).toBe(true);
+  });
+
+  it('does not have an onCheck prop any more', () => {
+    const wrapper = mount(STree, { propsData: { data } });
+
+    expect((wrapper.vm.$options.props as Record<string, unknown>).onCheck).toBeUndefined();
+  });
+
+  it('emits update:checkedKeys when a node is checked', async () => {
+    const wrapper = mount(STree, {
+      propsData: { data, showCheckbox: true }
+    });
+
+    await wrapper.findAll('.sw-tree__checkbox-input').at(0).setChecked();
+
+    expect(wrapper.emitted('update:checkedKeys')).toEqual([
+      [['Parent', 'Child']]
+    ]);
+  });
+
+  it('checks the descendants of a node', async () => {
+    const nested = [
+      {
+        label: 'Parent',
+        children: [{ label: 'Child', children: [{ label: 'Grandchild' }] }]
+      }
+    ];
+    const wrapper = mount(STree, {
+      propsData: { data: nested, showCheckbox: true }
+    });
+
+    await wrapper.findAll('.sw-tree__checkbox-input').at(0).setChecked();
+
+    expect(wrapper.emitted('update:checkedKeys')).toEqual([
+      [['Parent', 'Child', 'Grandchild']]
+    ]);
+  });
+
+  it('unchecks the descendants of a node', async () => {
+    const nested = [
+      {
+        label: 'Parent',
+        children: [{ label: 'Child' }]
+      }
+    ];
+    const wrapper = mount(STree, {
+      propsData: { data: nested, showCheckbox: true, checkedKeys: ['Parent', 'Child'] }
+    });
+
+    await wrapper.findAll('.sw-tree__checkbox-input').at(0).setChecked(false);
+
+    expect(wrapper.emitted('update:checkedKeys')).toEqual([[[]]]);
   });
 
   it('marks the checked nodes', () => {
@@ -70,6 +177,15 @@ describe('STree', () => {
       (checkboxes.at(1).element as HTMLInputElement).checked
     ).toBe(true);
     expect((checkboxes.at(0).element as HTMLInputElement).checked).toBe(false);
+  });
+
+  it('marks the nodes of the defaultCheckedKeys prop', () => {
+    const wrapper = mount(STree, {
+      propsData: { data, showCheckbox: true, defaultCheckedKeys: ['Other'] }
+    });
+
+    const checkboxes = wrapper.findAll('.sw-tree__checkbox-input');
+    expect((checkboxes.at(1).element as HTMLInputElement).checked).toBe(true);
   });
 
   it('emits the selected node', async () => {
@@ -129,6 +245,41 @@ describe('STreeNode', () => {
     const tree = wrapper.findComponent(STree);
     expect(tree.emitted('select')).toBeTruthy();
     expect(tree.emitted('select')![0][0].label).toBe('Parent');
+  });
+
+  it('bubbles the toggle event up to the tree', async () => {
+    const wrapper = mount(Parent);
+
+    await wrapper.find('.sw-tree__arrow').trigger('click');
+
+    const tree = wrapper.findComponent(STree);
+    expect(tree.emitted('toggle')).toEqual([['Parent', true]]);
+    expect(tree.emitted('update:expandedKeys')).toEqual([[['Parent']]]);
+  });
+
+  it('reports the checked node and the checked keys', async () => {
+    const CheckboxParent = {
+      components: { STree, STreeNode },
+      template: `
+        <STree show-checkbox>
+          <STreeNode label="Parent">
+            <STreeNode label="Child" />
+          </STreeNode>
+        </STree>
+      `
+    };
+    const wrapper = mount(CheckboxParent);
+
+    await wrapper.find('.sw-tree__checkbox-input').setChecked();
+
+    const tree = wrapper.findComponent(STree);
+    const [node, checked] = tree.emitted('check')![0] as [
+      { label: string },
+      boolean
+    ];
+    expect(node.label).toBe('Parent');
+    expect(checked).toBe(true);
+    expect(tree.emitted('update:checkedKeys')).toEqual([[['Parent']]]);
   });
 
   it('shares the key space with the tree', async () => {

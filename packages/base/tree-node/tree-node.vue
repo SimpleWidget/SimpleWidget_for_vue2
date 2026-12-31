@@ -1,5 +1,6 @@
 <script lang="ts">
-import Vue from 'vue';
+import Vue, { PropType } from 'vue';
+import type { TreeNodeData } from '../tree/types';
 
 export default Vue.extend({
   name: 'STreeNode',
@@ -9,7 +10,7 @@ export default Vue.extend({
       default: ''
     },
     children: {
-      type: Array,
+      type: Array as PropType<TreeNodeData[]>,
       default: () => []
     },
     disabled: {
@@ -28,13 +29,28 @@ export default Vue.extend({
   },
   computed: {
     /**
-     * Same key rule as `STree`: an explicit `node-key` wins, otherwise the label
-     * is used. Both components therefore share one expansion/checked key space.
+     * Same key rule as `STree`: an explicit `node-key` wins, otherwise the
+     * label is used. Both components therefore share one expansion/checked
+     * key space.
      */
     nodeIdentifier(): string {
       return this.nodeKey !== undefined && this.nodeKey !== null
         ? String(this.nodeKey)
-        : String(this.label);
+        : String(this.label ?? '');
+    },
+    /**
+     * The data of the node. It is the payload of the `select` and `check`
+     * events of the tree. `key` and `nodeKey` carry the same identifier so
+     * that both naming conventions can be used.
+     */
+    node(): TreeNodeData {
+      return {
+        label: this.label,
+        key: this.nodeIdentifier,
+        nodeKey: this.nodeIdentifier,
+        children: this.children,
+        disabled: this.disabled
+      };
     },
     isExpanded(): boolean {
       const tree = (this as any).tree;
@@ -44,9 +60,7 @@ export default Vue.extend({
     },
     isChecked(): boolean {
       const tree = (this as any).tree;
-      return typeof tree?.isChecked === 'function'
-        ? tree.isChecked(this.nodeIdentifier)
-        : false;
+      return typeof tree?.isChecked === 'function' ? tree.isChecked(this.node) : false;
     },
     showCheckbox(): boolean {
       const tree = (this as any).tree;
@@ -81,24 +95,25 @@ export default Vue.extend({
       if (this.disabled) return;
       const tree = (this as any).tree;
       if (typeof tree?.handleSelect === 'function') {
-        tree.handleSelect({
-          label: this.label,
-          key: this.nodeIdentifier,
-          children: this.children
-        });
+        tree.handleSelect(this.node);
       }
     },
     handleToggle(e: MouseEvent) {
       e.stopPropagation();
       const tree = (this as any).tree;
       if (typeof tree?.toggleExpand === 'function') {
-        tree.toggleExpand(this.nodeIdentifier);
+        // The tree reports the change to its own consumer, the node reports
+        // it to whoever listens on the node directly.
+        const expanded = tree.toggleExpand(this.nodeIdentifier);
+        this.$emit('toggle', this.nodeIdentifier, expanded);
       }
     },
     handleCheck(e: Event) {
+      e.stopPropagation();
+      const target = e.target as HTMLInputElement;
       const tree = (this as any).tree;
       if (typeof tree?.handleCheck === 'function') {
-        tree.handleCheck(this.nodeIdentifier, e);
+        tree.handleCheck(this.node, !!target.checked);
       }
     }
   }
