@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-empty {
   display: flex;
   flex-direction: column;
@@ -8,7 +10,7 @@
 
   &__wrapper {
     margin-bottom: 16px;
-    color: #d0d0d0;
+    color: $activeDefault;
   }
 
   &__content {

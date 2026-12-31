@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface MenuItemProps {
-  index?: string;
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SMenuItem',
   props: {
@@ -18,18 +13,25 @@ export default Vue.extend({
       default: false
     }
   },
-  inject: ['menu'],
+  inject: {
+    menu: {
+      default: null
+    }
+  },
   computed: {
     isActive(): boolean {
       const menu = (this as any).menu;
-      return menu?.activeIndex?.value === this.index;
+      const activeIndex = menu?.activeIndex;
+      return typeof activeIndex === 'function' ? activeIndex() === this.index : false;
     }
   },
   methods: {
     handleClick() {
       if (!this.disabled && this.index) {
         const menu = (this as any).menu;
-        menu?.handleSelect(this.index);
+        if (typeof menu?.handleSelect === 'function') {
+          menu.handleSelect(this.index);
+        }
       }
     }
   }

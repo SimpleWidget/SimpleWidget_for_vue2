@@ -2,11 +2,6 @@
 import Vue from 'vue';
 import SInput from '../input/input.vue';
 
-interface DatePickerProps {
-  value?: string;
-  placeholder?: string;
-}
-
 export default Vue.extend({
   name: 'SDatePicker',
   components: { SInput },
@@ -100,16 +95,15 @@ export default Vue.extend({
         <span v-for="day in weekDays" :key="day" class="sw-date-picker__week-item">{{ day }}</span>
       </div>
       <div class="sw-date-picker__days">
-        <template v-for="(day, index) in calendarDays" :key="index">
-          <div
-            v-if="day !== null"
-            class="sw-date-picker__day"
-            @click="handleDayClick(day)"
-          >
-            {{ day }}
-          </div>
-          <div v-else class="sw-date-picker__day sw-date-picker__day--other" />
-        </template>
+        <div
+          v-for="(day, index) in calendarDays"
+          :key="index"
+          class="sw-date-picker__day"
+          :class="{ 'sw-date-picker__day--other': day === null }"
+          @click="handleDayClick(day)"
+        >
+          {{ day }}
+        </div>
       </div>
     </div>
   </div>

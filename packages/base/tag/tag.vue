@@ -1,20 +1,6 @@
 <script lang="ts">
-import Vue from 'vue';
+import Vue, { PropType } from 'vue';
 
-type TagType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
-type TagSize = 'large' | 'middle' | 'small' | 'mini';
-
-interface TagProps {
-  type?: TagType;
-  size?: TagSize;
-  close?: boolean;
-  round?: boolean;
-  simple?: boolean;
-  block?: boolean;
-  line?: boolean;
-  background?: string;
-  color?: string;
-}
 
 export default Vue.extend({
   name: 'STag',
@@ -56,6 +42,14 @@ export default Vue.extend({
     color: {
       type: String,
       default: undefined
+    },
+    onClick: {
+      type: Function as PropType<(e: MouseEvent) => void>,
+      default: undefined
+    },
+    onClose: {
+      type: Function as PropType<(e: MouseEvent) => void>,
+      default: undefined
     }
   },
   computed: {
@@ -80,9 +74,15 @@ export default Vue.extend({
   },
   methods: {
     handleClose(e: MouseEvent) {
+      if (this.onClose) {
+        this.onClose(e);
+      }
       this.$emit('close', e);
     },
     handleClick(e: MouseEvent) {
+      if (this.onClick) {
+        this.onClick(e);
+      }
       this.$emit('click', e);
     }
   }

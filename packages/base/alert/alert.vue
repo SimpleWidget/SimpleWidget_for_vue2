@@ -1,16 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface AlertProps {
-  type?: 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
-  title?: string;
-  close?: boolean;
-  simple?: boolean;
-  center?: boolean;
-  round?: boolean;
-  fixed?: boolean;
-}
-
 export default Vue.extend({
   name: 'SAlert',
   props: {

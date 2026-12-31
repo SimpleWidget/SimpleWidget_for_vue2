@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-form {
   width: 100%;
 
@@ -32,7 +34,7 @@
     text-align: right;
     padding-right: 12px;
     font-size: 14px;
-    color: #333;
+    color: $fontDefault;
     flex-shrink: 0;
   }
 
@@ -42,7 +44,7 @@
   }
 
   &__error {
-    color: #ff0200;
+    color: $danger;
     font-size: 12px;
     margin-top: 4px;
   }

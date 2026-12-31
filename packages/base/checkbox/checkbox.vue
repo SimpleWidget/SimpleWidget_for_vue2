@@ -1,16 +1,15 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface CheckboxProps {
-  modelValue?: boolean | string[];
-  label?: string | number | boolean;
-  disabled?: boolean;
-  border?: boolean;
-  showLabel?: boolean;
-}
-
 export default Vue.extend({
   name: 'SCheckbox',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [Boolean, Array],
@@ -33,13 +32,28 @@ export default Vue.extend({
       default: true
     }
   },
-  inject: ['checkboxGroup'],
+  inject: {
+    checkboxGroup: {
+      default: null
+    }
+  },
   computed: {
     parentInject(): any {
       return (this as any).checkboxGroup || null;
     },
+    /**
+     * The value of the group this checkbox belongs to. The group keeps its own
+     * internal state, so the live value has to be read from the group instead
+     * of from its (possibly missing) `modelValue` prop.
+     */
     keyword(): boolean | string[] {
-      return this.parentInject?.modelValue ?? this.modelValue;
+      const group = this.parentInject;
+      if (group) {
+        const value =
+          group.localValue !== undefined ? group.localValue : group.modelValue;
+        return value === undefined ? (this.modelValue as boolean | string[]) : value;
+      }
+      return this.modelValue as boolean | string[];
     },
     isActive(): boolean {
       const value = this.keyword;
@@ -50,6 +64,13 @@ export default Vue.extend({
     },
     isDisabled(): boolean {
       return this.disabled || !!(this.parentInject?.disabled);
+    },
+    getClasses(): object {
+      return {
+        'sw-checkbox--checked': this.isActive,
+        'sw-checkbox--disabled': this.isDisabled,
+        'sw-checkbox--border': this.border,
+      };
     }
   },
   methods: {
@@ -71,13 +92,6 @@ export default Vue.extend({
         this.$emit('change', target.checked);
       }
     },
-    getClasses(): object {
-      return {
-        'sw-checkbox--checked': this.isActive,
-        'sw-checkbox--disabled': this.isDisabled,
-        'sw-checkbox--border': this.border,
-      };
-    }
   }
 });
 </script>

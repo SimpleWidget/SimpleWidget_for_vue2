@@ -1,14 +1,7 @@
 <script lang="ts">
-import Vue from 'vue';
+import Vue, { PropType } from 'vue';
 import SButton from '../button/button.vue';
-
-interface ConfirmBoxProps {
-  show?: boolean;
-  title?: string;
-  content?: string;
-  confirmText?: string;
-  cancelText?: string;
-}
+import { moveToBody } from '../../utils/portal';
 
 export default Vue.extend({
   name: 'SConfirmBox',
@@ -33,6 +26,18 @@ export default Vue.extend({
     cancelText: {
       type: String,
       default: '取消'
+    },
+    onConfirm: {
+      type: Function as PropType<() => void | Promise<void>>,
+      default: undefined
+    },
+    onCancel: {
+      type: Function as PropType<() => void | Promise<void>>,
+      default: undefined
+    },
+    onClose: {
+      type: Function as PropType<() => void>,
+      default: undefined
     }
   },
   data() {
@@ -40,13 +45,23 @@ export default Vue.extend({
       isLoading: false as boolean
     };
   },
+  mounted() {
+    // Vue 2 has no `<teleport>`; relocate the confirm box to `document.body`.
+    moveToBody(this.$el as HTMLElement);
+  },
   methods: {
     handleClose() {
       this.$emit('update:show', false);
+      if (this.onClose) {
+        this.onClose();
+      }
     },
     async handleConfirm() {
       this.isLoading = true;
       try {
+        if (this.onConfirm) {
+          await this.onConfirm();
+        }
         this.$emit('confirm');
       } finally {
         this.isLoading = false;
@@ -56,6 +71,9 @@ export default Vue.extend({
     async handleCancel() {
       this.isLoading = true;
       try {
+        if (this.onCancel) {
+          await this.onCancel();
+        }
         this.$emit('cancel');
       } finally {
         this.isLoading = false;
@@ -67,32 +85,30 @@ export default Vue.extend({
 </script>
 
 <template>
-  <teleport to="body">
-    <transition name="sw-confirm-box__trans" appear>
-      <div v-if="show" class="sw-confirm-box">
-        <div class="sw-confirm-box__mask" />
-        <div class="sw-confirm-box__container">
-          <div class="sw-confirm-box__header">
-            <div class="sw-confirm-box__title">{{ title }}</div>
-            <span
-              class="sw-confirm-box__close"
-              :style="{ opacity: isLoading ? 0.5 : 1 }"
-              @click="handleClose"
-            >✕</span>
-          </div>
-          <div class="sw-confirm-box__body">{{ content }}</div>
-          <div class="sw-confirm-box__footer">
-            <SButton :disabled="isLoading" @click="handleCancel">
-              {{ cancelText }}
-            </SButton>
-            <SButton type="primary" :loading="isLoading" @click="handleConfirm">
-              {{ confirmText }}
-            </SButton>
-          </div>
+  <transition name="sw-confirm-box__trans" appear>
+    <div v-show="show" class="sw-confirm-box">
+      <div class="sw-confirm-box__mask" />
+      <div class="sw-confirm-box__container">
+        <div class="sw-confirm-box__header">
+          <div class="sw-confirm-box__title">{{ title }}</div>
+          <span
+            class="sw-confirm-box__close"
+            :style="{ opacity: isLoading ? 0.5 : 1 }"
+            @click="handleClose"
+          >✕</span>
+        </div>
+        <div class="sw-confirm-box__body">{{ content }}</div>
+        <div class="sw-confirm-box__footer">
+          <SButton :disabled="isLoading" @click="handleCancel">
+            {{ cancelText }}
+          </SButton>
+          <SButton type="primary" :loading="isLoading" @click="handleConfirm">
+            {{ confirmText }}
+          </SButton>
         </div>
       </div>
-    </transition>
-  </teleport>
+    </div>
+  </transition>
 </template>
 
 <style lang="scss" scoped>

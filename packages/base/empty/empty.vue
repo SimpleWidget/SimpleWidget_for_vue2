@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface EmptyProps {
-  content?: string;
-  imageSize?: string | number;
-}
-
 export default Vue.extend({
   name: 'SEmpty',
   props: {

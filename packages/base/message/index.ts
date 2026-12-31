@@ -6,82 +6,96 @@ SMessage.install = function (app) {
 
 export { SMessage };
 
+/**
+ * Programmatic message service.
+ *
+ * The toast is built with the real component instead of an `innerHTML` string,
+ * so user supplied content can never be interpreted as markup.
+ */
 let messageContainer: HTMLElement | null = null;
 
-export function showMessage(options: {
+export interface ShowMessageOptions {
   message: string;
   type?: 'default' | 'primary' | 'success' | 'danger' | 'warning';
   duration?: number;
   close?: boolean;
   round?: boolean;
   placement?: 'top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right';
-}) {
-  if (!messageContainer) {
+}
+
+export function showMessage(options: ShowMessageOptions): void {
+  if (typeof document === 'undefined') return;
+
+  // The container is cached, but it is recreated when it was removed from
+  // the document in the meantime.
+  if (!messageContainer || !messageContainer.isConnected) {
     messageContainer = document.createElement('div');
     messageContainer.className = 'sw-message-container';
     document.body.appendChild(messageContainer);
   }
 
-  const typeColors: Record<string, string> = {
-    default: '#f0f0f0',
-    primary: '#2d5af1',
-    success: '#52b35e',
-    danger: '#ff0200',
-    warning: '#fcc202',
-  };
+  const container = document.createElement('div');
+  container.style.cssText = 'position: fixed; z-index: 9999;';
 
-  const textColors: Record<string, string> = {
-    default: '#333',
-    primary: '#fff',
-    success: '#fff',
-    danger: '#fff',
-    warning: '#333',
-  };
-
-  const type = options.type || 'default';
   const placement = options.placement || 'top';
-
-  let positionStyle = '';
   if (placement === 'top') {
-    positionStyle = 'top: 20px; left: 50%; transform: translateX(-50%);';
+    container.style.top = '20px';
+    container.style.left = '50%';
+    container.style.transform = 'translateX(-50%)';
   } else if (placement === 'top-left') {
-    positionStyle = 'top: 20px; left: 20px;';
+    container.style.top = '20px';
+    container.style.left = '20px';
   } else if (placement === 'top-right') {
-    positionStyle = 'top: 20px; right: 20px;';
+    container.style.top = '20px';
+    container.style.right = '20px';
   } else if (placement === 'bottom') {
-    positionStyle = 'bottom: 20px; left: 50%; transform: translateX(-50%);';
+    container.style.bottom = '20px';
+    container.style.left = '50%';
+    container.style.transform = 'translateX(-50%)';
   } else if (placement === 'bottom-left') {
-    positionStyle = 'bottom: 20px; left: 20px;';
+    container.style.bottom = '20px';
+    container.style.left = '20px';
   } else if (placement === 'bottom-right') {
-    positionStyle = 'bottom: 20px; right: 20px;';
+    container.style.bottom = '20px';
+    container.style.right = '20px';
   }
 
-  const div = document.createElement('div');
-  div.style.cssText = `position: fixed; ${positionStyle}; z-index: 9999;`;
-  messageContainer.appendChild(div);
+  messageContainer.appendChild(container);
 
-  div.innerHTML = `
-    <div style="
-      padding: 10px 18px;
-      font-size: 14px;
-      background: ${typeColors[type]};
-      color: ${textColors[type]};
-      border-radius: ${options.round ? '20px' : '4px'};
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 500px;
-      transition: all 0.4s ease-out;
-    ">
-      <span>${options.message}</span>
-      ${options.close ? '<span onclick="this.parentElement.parentElement.remove()" style="cursor:pointer;opacity:0.7">✕</span>' : ''}
-    </div>
-  `;
+  const host = document.createElement('div');
+  container.appendChild(host);
+
+  const vm = new SMessage({
+    propsData: {
+      message: options.message,
+      type: options.type,
+      duration: options.duration,
+      close: options.close,
+      round: options.round,
+      placement: options.placement
+    }
+  });
+
+  let destroyed = false;
+  const destroy = () => {
+    if (destroyed) return;
+    destroyed = true;
+    if (container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
+    vm.$destroy();
+  };
+
+  vm.$on('close', () => {
+    // Give the leave transition a chance to run before the node is removed.
+    setTimeout(destroy, 400);
+  });
+
+  vm.$mount(host);
 
   if (options.duration && options.duration > 0) {
     setTimeout(() => {
-      div.remove();
+      destroy();
     }, options.duration);
   }
 }

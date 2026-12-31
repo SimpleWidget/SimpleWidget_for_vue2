@@ -1,14 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface LoadingProps {
-  visible?: boolean;
-  text?: string;
-  color?: string;
-  fullscreen?: boolean;
-  background?: string;
-}
-
 export default Vue.extend({
   name: 'SLoading',
   props: {

@@ -1,9 +1,11 @@
+@import './common/base.scss';
+
 .sw-avatar {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  background: var(--avatar-background, #e0e0e0);
-  color: var(--avatar-color, #fff);
+  background: var(--avatar-background, $hoverDefault);
+  color: var(--avatar-color, $white);
   font-size: var(--avatar-font-size, 14px);
   font-weight: 500;
   overflow: hidden;

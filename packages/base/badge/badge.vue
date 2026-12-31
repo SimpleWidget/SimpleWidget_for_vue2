@@ -1,18 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-type BadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
-
-interface BadgeProps {
-  value?: string | number;
-  max?: number;
-  dot?: boolean;
-  show?: boolean;
-  type?: BadgeType;
-  background?: string;
-  color?: string;
-}
-
 export default Vue.extend({
   name: 'SBadge',
   props: {

@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface DividerProps {
-  direction?: 'horizontal' | 'vertical';
-  color?: string;
-}
-
 export default Vue.extend({
   name: 'SDivider',
   props: {

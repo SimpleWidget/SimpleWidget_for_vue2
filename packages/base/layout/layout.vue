@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface LayoutProps {
-  direction?: 'horizontal' | 'vertical';
-}
-
 export default Vue.extend({
   name: 'SLayout',
   props: {

@@ -1,12 +1,15 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface TabsProps {
-  modelValue?: string | number;
-}
-
 export default Vue.extend({
   name: 'STabs',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [String, Number],
@@ -36,9 +39,11 @@ export default Vue.extend({
     }
   },
   provide(): any {
+    // Vue 2 evaluates `provide()` exactly once, so anything that has to stay in
+    // sync with the component state must be exposed as a getter.
     return {
-      activeName: { value: this.activeName },
-      changeTab: this.changeTab
+      activeName: () => this.activeName,
+      changeTab: (name: string | number) => this.changeTab(name)
     };
   }
 });

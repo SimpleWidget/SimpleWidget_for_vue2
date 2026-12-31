@@ -1,21 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-type TooltipPosition = 'top' | 'bottom' | 'right' | 'left';
-type TooltipState = 'hover' | 'active' | 'always';
-
-interface TooltipProps {
-  content?: string | number;
-  position?: TooltipPosition;
-  disabled?: boolean;
-  state?: TooltipState;
-  noArrow?: boolean;
-  bold?: boolean;
-  bright?: boolean;
-  background?: string;
-  fontColor?: string;
-}
-
 export default Vue.extend({
   name: 'STooltip',
   props: {

@@ -1,5 +1,7 @@
+@import './common/base.scss';
+
 .sw-card {
-  background: var(--card-background, #fff);
+  background: var(--card-background, $white);
   border: 1px solid var(--card-border-color, #eee);
   border-radius: var(--card-border-radius, 4px);
   transition: all 0.3s ease;
@@ -14,7 +16,7 @@
 
   &__title {
     font-size: 16px;
-    color: #333;
+    color: $fontDefault;
     font-weight: normal;
 
     &-bold {

@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface FormItemProps {
-  label?: string;
-  prop?: string;
-}
-
 export default Vue.extend({
   name: 'SFormItem',
   props: {
@@ -18,14 +13,24 @@ export default Vue.extend({
       default: ''
     }
   },
-  inject: ['form'],
+  inject: {
+    form: {
+      default: null
+    }
+  },
   computed: {
     labelWidth(): string {
       const form = (this as any).form;
-      if (form.labelWidth) {
-        return typeof form.labelWidth === 'number' ? `${form.labelWidth}px` : form.labelWidth;
+      const width = typeof form?.labelWidth === 'function' ? form.labelWidth() : form?.labelWidth;
+      if (width) {
+        return typeof width === 'number' ? `${width}px` : width;
       }
       return '80px';
+    },
+    labelPosition(): string {
+      const form = (this as any).form;
+      const position = typeof form?.labelPosition === 'function' ? form.labelPosition() : form?.labelPosition;
+      return position || 'left';
     }
   }
 });

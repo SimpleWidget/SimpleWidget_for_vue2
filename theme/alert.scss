@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-alert {
   --alert-border-radius: 4px;
 
@@ -64,28 +66,28 @@
   }
 
   &__default {
-    --alert-color: #333;
-    --alert-background: #f0f0f0;
+    --alert-color: $fontDefault;
+    --alert-background: $default;
   }
 
   &__primary {
-    --alert-color: #fff;
-    --alert-background: #2d5af1;
+    --alert-color: $white;
+    --alert-background: $primary;
   }
 
   &__success {
-    --alert-color: #fff;
-    --alert-background: #52b35e;
+    --alert-color: $white;
+    --alert-background: $success;
   }
 
   &__danger {
-    --alert-color: #fff;
-    --alert-background: #ff0200;
+    --alert-color: $white;
+    --alert-background: $danger;
   }
 
   &__warning {
-    --alert-color: #fff;
-    --alert-background: #fcc202;
+    --alert-color: $white;
+    --alert-background: $warning;
   }
 
   &__info {
@@ -94,28 +96,28 @@
   }
 
   &__default.sw-alert--simple {
-    --alert-color: #333;
+    --alert-color: $fontDefault;
     --alert-background: #f8f8f8;
   }
 
   &__primary.sw-alert--simple {
-    --alert-color: #2d5af1;
-    --alert-background: #dee5fd;
+    --alert-color: $primary;
+    --alert-background: $lightPrimary;
   }
 
   &__success.sw-alert--simple {
-    --alert-color: #52b35e;
-    --alert-background: #e7f4e8;
+    --alert-color: $success;
+    --alert-background: $lightSuccess;
   }
 
   &__danger.sw-alert--simple {
-    --alert-color: #ff0200;
-    --alert-background: #ffd7d6;
+    --alert-color: $danger;
+    --alert-background: $lightDanger;
   }
 
   &__warning.sw-alert--simple {
-    --alert-color: #fcc202;
-    --alert-background: #fff5d6;
+    --alert-color: $warning;
+    --alert-background: $lightWarning;
   }
 
   &__info.sw-alert--simple {

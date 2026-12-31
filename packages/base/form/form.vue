@@ -1,12 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface FormProps {
-  model?: Record<string, any>;
-  labelWidth?: string | number;
-  labelPosition?: 'left' | 'top';
-}
-
 export default Vue.extend({
   name: 'SForm',
   props: {
@@ -26,24 +20,34 @@ export default Vue.extend({
   },
   data() {
     return {
-      formData: {} as Record<string, any>
+      // The model has to be resolved inside `data()`: Vue 2 evaluates
+      // `provide()` before the `created` hook, so anything assigned later would
+      // leave the injected model permanently empty.
+      formData: (this.model || {}) as Record<string, any>
     };
   },
-  created() {
-    this.formData = this.model || {};
+  watch: {
+    model(val: Record<string, any>) {
+      this.formData = val || {};
+    }
   },
   provide(): object {
+    // Vue 2 evaluates `provide()` exactly once, so the mutable parts are
+    // exposed as getters.
     return {
       form: {
-        model: this.formData,
-        labelWidth: this.labelWidth,
-        labelPosition: this.labelPosition
+        model: () => this.formData,
+        labelWidth: () => this.labelWidth,
+        labelPosition: () => this.labelPosition
       }
     };
   },
   methods: {
     handleSubmit(evt: Event) {
       evt.preventDefault();
+      this.$emit('submit', this.formData);
+    },
+    submit() {
       this.$emit('submit', this.formData);
     }
   }

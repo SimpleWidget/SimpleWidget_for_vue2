@@ -1,13 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface BoxProps {
-  padding?: string | number;
-  margin?: string | number;
-  border?: boolean;
-  radius?: boolean;
-}
-
 export default Vue.extend({
   name: 'SBox',
   props: {

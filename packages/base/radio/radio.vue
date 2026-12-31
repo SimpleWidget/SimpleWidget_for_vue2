@@ -1,15 +1,15 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface RadioProps {
-  modelValue?: string | number;
-  label?: string | number;
-  disabled?: boolean;
-  border?: boolean;
-}
-
 export default Vue.extend({
   name: 'SRadio',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [String, Number],
@@ -28,19 +28,41 @@ export default Vue.extend({
       default: false
     }
   },
-  inject: ['radioGroup'],
+  inject: {
+    radioGroup: {
+      default: null
+    }
+  },
   computed: {
     parentInject(): any {
       return (this as any).radioGroup || null;
     },
+    /**
+     * The value of the group this radio belongs to. The group keeps its own
+     * internal state, so the live value has to be read from the group instead
+     * of from its (possibly missing) `modelValue` prop.
+     */
     keyword(): string | number {
-      return this.parentInject?.modelValue ?? this.modelValue;
+      const group = this.parentInject;
+      if (group) {
+        const value =
+          group.localValue !== undefined ? group.localValue : group.modelValue;
+        return value === undefined ? (this.modelValue as string | number) : value;
+      }
+      return this.modelValue as string | number;
     },
     isActive(): boolean {
       return this.keyword === this.label;
     },
     isDisabled(): boolean {
       return this.disabled || !!(this.parentInject?.disabled);
+    },
+    getClasses(): object {
+      return {
+        'sw-radio--checked': this.isActive,
+        'sw-radio--disabled': this.isDisabled,
+        'sw-radio--border': this.border,
+      };
     }
   },
   methods: {
@@ -54,13 +76,6 @@ export default Vue.extend({
         this.$emit('change', this.label);
       }
     },
-    getClasses(): object {
-      return {
-        'sw-radio--checked': this.isActive,
-        'sw-radio--disabled': this.isDisabled,
-        'sw-radio--border': this.border,
-      };
-    }
   }
 });
 </script>

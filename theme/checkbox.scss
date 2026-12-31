@@ -20,7 +20,7 @@
     height: 16px;
     border: 1px solid $default;
     border-radius: 2px;
-    background: #fff;
+    background: $white;
     transition: all 0.2s;
 
     &::after {
@@ -30,7 +30,7 @@
       left: 5px;
       width: 4px;
       height: 8px;
-      border: 2px solid #fff;
+      border: 2px solid $white;
       border-top: 0;
       border-left: 0;
       transform: rotate(45deg) scale(0);

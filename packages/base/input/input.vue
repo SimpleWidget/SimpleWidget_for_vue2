@@ -1,28 +1,15 @@
 <script lang="ts">
-import Vue from 'vue';
-
-interface InputProps {
-  modelValue?: string | number;
-  type?: 'text' | 'password' | 'number';
-  size?: 'large' | 'middle' | 'small' | 'mini';
-  disabled?: boolean;
-  readonly?: boolean;
-  autofocus?: boolean;
-  name?: string;
-  placeholder?: string;
-  clear?: boolean;
-  showPassword?: boolean;
-  search?: boolean;
-  maxLength?: number;
-  max?: number;
-  min?: number;
-  icon?: string;
-  width?: string | number;
-  height?: string | number;
-}
+import Vue, { PropType } from 'vue';
 
 export default Vue.extend({
   name: 'SInput',
+  // Vue 2 binds `v-model` to the `value` prop and the `input` event by
+  // default. The components of this library use the API of Vue 3, so the
+  // binding is declared explicitly here.
+  model: {
+    prop: 'modelValue',
+    event: 'update:modelValue'
+  },
   props: {
     modelValue: {
       type: [String, Number],
@@ -92,6 +79,34 @@ export default Vue.extend({
     height: {
       type: [String, Number],
       default: undefined
+    },
+    onInput: {
+      type: Function as PropType<(val: string | number) => void>,
+      default: undefined
+    },
+    onChange: {
+      type: Function as PropType<(val: string | number) => void>,
+      default: undefined
+    },
+    onFocus: {
+      type: Function as PropType<(e: FocusEvent) => void>,
+      default: undefined
+    },
+    onBlur: {
+      type: Function as PropType<(e: FocusEvent) => void>,
+      default: undefined
+    },
+    onEnter: {
+      type: Function as PropType<(e: KeyboardEvent) => void>,
+      default: undefined
+    },
+    onSearch: {
+      type: Function as PropType<(val: string | number) => void>,
+      default: undefined
+    },
+    onClear: {
+      type: Function as PropType<() => void>,
+      default: undefined
     }
   },
   data() {
@@ -134,29 +149,50 @@ export default Vue.extend({
       const target = e.target as HTMLInputElement;
       this.$emit('update:modelValue', target.value);
       this.$emit('input', target.value);
+      if (this.onInput) {
+        this.onInput(target.value);
+      }
     },
     handleChange(e: Event) {
       const target = e.target as HTMLInputElement;
       this.$emit('change', target.value);
+      if (this.onChange) {
+        this.onChange(target.value);
+      }
     },
     handleFocus(e: FocusEvent) {
       this.$emit('focus', e);
+      if (this.onFocus) {
+        this.onFocus(e);
+      }
     },
     handleBlur(e: FocusEvent) {
       this.$emit('blur', e);
+      if (this.onBlur) {
+        this.onBlur(e);
+      }
     },
     handleEnter(e: KeyboardEvent) {
       this.$emit('enter', e);
+      if (this.onEnter) {
+        this.onEnter(e);
+      }
       if (this.search) {
         this.handleSearch();
       }
     },
     handleSearch() {
       this.$emit('search', this.modelValue);
+      if (this.onSearch) {
+        this.onSearch(this.modelValue);
+      }
     },
     handleClear() {
       this.$emit('update:modelValue', '');
       this.$emit('clear');
+      if (this.onClear) {
+        this.onClear();
+      }
     },
     togglePassword() {
       this.showPass = !this.showPass;

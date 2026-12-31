@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface InfiniteScrollingProps {
-  distance?: number;
-}
-
 export default Vue.extend({
   name: 'SInfiniteScrolling',
   props: {
@@ -13,21 +9,25 @@ export default Vue.extend({
       default: 100
     }
   },
-  data() {
-    return {
-      containerRef: null as HTMLDivElement | null
-    };
-  },
   mounted() {
-    this.containerRef?.addEventListener('scroll', this.handleScroll);
+    // The template ref is only available through `$refs`, a data property with
+    // the same name would stay `null` forever.
+    const container = this.$refs.containerRef as HTMLDivElement | undefined;
+    if (container) {
+      container.addEventListener('scroll', this.handleScroll);
+    }
   },
   beforeDestroy() {
-    this.containerRef?.removeEventListener('scroll', this.handleScroll);
+    const container = this.$refs.containerRef as HTMLDivElement | undefined;
+    if (container) {
+      container.removeEventListener('scroll', this.handleScroll);
+    }
   },
   methods: {
     handleScroll() {
-      if (this.containerRef) {
-        const { scrollTop, scrollHeight, clientHeight } = this.containerRef;
+      const container = this.$refs.containerRef as HTMLDivElement | undefined;
+      if (container) {
+        const { scrollTop, scrollHeight, clientHeight } = container;
         if (scrollHeight - scrollTop - clientHeight < this.distance) {
           this.$emit('loadMore');
         }
@@ -47,14 +47,5 @@ export default Vue.extend({
 </template>
 
 <style lang="scss" scoped>
-.sw-infinite-scrolling {
-  overflow-y: auto;
-  height: 300px;
-
-  &__loading {
-    padding: 20px;
-    text-align: center;
-    color: #999;
-  }
-}
+@import '../../../theme/infinite-scrolling.scss';
 </style>

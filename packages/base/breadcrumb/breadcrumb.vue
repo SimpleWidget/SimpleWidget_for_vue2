@@ -1,10 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface BreadcrumbProps {
-  separator?: string;
-}
-
 export default Vue.extend({
   name: 'SBreadcrumb',
   props: {

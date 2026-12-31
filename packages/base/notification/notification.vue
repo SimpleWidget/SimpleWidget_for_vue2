@@ -1,16 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface NotificationProps {
-  title?: string;
-  message?: string;
-  type?: 'default' | 'primary' | 'success' | 'danger' | 'warning';
-  close?: boolean;
-  duration?: number;
-  round?: boolean;
-  placement?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-}
-
 export default Vue.extend({
   name: 'SNotification',
   props: {

@@ -1,14 +1,5 @@
 <script lang="ts">
-import Vue from 'vue';
-
-interface AvatarProps {
-  src?: string;
-  alt?: string;
-  size?: 'large' | 'middle' | 'small' | 'mini' | number;
-  round?: boolean;
-  fit?: 'cover' | 'contain' | 'fill' | 'none';
-  text?: string;
-}
+import Vue, { PropOptions } from 'vue';
 
 export default Vue.extend({
   name: 'SAvatar',
@@ -33,7 +24,7 @@ export default Vue.extend({
       type: String,
       default: 'cover',
       validator: (val: string) => ['cover', 'contain', 'fill', 'none'].includes(val)
-    },
+    } as PropOptions<'cover' | 'contain' | 'fill' | 'none'>,
     text: {
       type: String,
       default: ''

@@ -11,19 +11,6 @@ interface TableColumn {
   render?: (row: Record<string, any>, column: TableColumn, index: number) => any;
 }
 
-interface TableProps {
-  data?: Record<string, any>[];
-  columns?: TableColumn[];
-  align?: 'left' | 'center' | 'right';
-  border?: boolean;
-  stripe?: boolean;
-  hover?: boolean;
-  select?: boolean;
-  num?: boolean;
-  height?: string | number;
-  maxHeight?: string | number;
-}
-
 export default Vue.extend({
   name: 'STable',
   props: {

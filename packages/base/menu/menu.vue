@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface MenuProps {
-  mode?: 'horizontal' | 'vertical';
-  defaultActive?: string;
-}
-
 export default Vue.extend({
   name: 'SMenu',
   props: {
@@ -24,10 +19,17 @@ export default Vue.extend({
       activeIndex: this.defaultActive
     };
   },
+  watch: {
+    defaultActive(val: string) {
+      this.activeIndex = val;
+    }
+  },
   provide(): object {
+    // Vue 2 evaluates `provide()` exactly once, so the active index is exposed
+    // as a getter to keep it in sync with the component state.
     return {
       menu: {
-        activeIndex: { value: this.activeIndex },
+        activeIndex: () => this.activeIndex,
         handleSelect: (index: string) => {
           this.activeIndex = index;
           this.$emit('select', index);

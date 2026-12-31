@@ -1,11 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface SpaceProps {
-  size?: 'small' | 'middle' | 'large';
-  direction?: 'horizontal' | 'vertical';
-}
-
 export default Vue.extend({
   name: 'SSpace',
   props: {

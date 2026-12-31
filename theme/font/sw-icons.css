@@ -1,0 +1,17 @@
+/**
+ * The icon font of SimpleWidget.
+ *
+ * This file is a plain CSS file (and not part of a `.scss` file) on purpose:
+ * the `url()` references are resolved by the bundler relative to *this* file,
+ * so the font files are emitted and the generated CSS points at a path that
+ * actually resolves. When the `@font-face` lived inside a `.scss` file that
+ * was `@import`ed by a single file component, the bundler resolved the URLs
+ * relative to the component and the font was never emitted.
+ */
+@font-face {
+  font-family: 'sw-icons';
+  src: url('./sw-icons.woff') format('woff'), url('./sw-icons.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: auto;
+}

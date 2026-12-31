@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-tabs {
   width: 100%;
 
@@ -11,6 +13,13 @@
     flex: 1;
   }
 
+  // Vue 2 only allows a single root element, the tab item therefore wraps the
+  // navigation item and the panel. `display: contents` keeps the layout of
+  // the surrounding flex container untouched.
+  &__wrapper {
+    display: contents;
+  }
+
   &__nav-item {
     padding: 12px 20px;
     cursor: pointer;
@@ -20,12 +29,12 @@
     margin-bottom: -1px;
 
     &:hover {
-      color: #2d5af1;
+      color: $primary;
     }
 
     &--active {
-      color: #2d5af1;
-      border-bottom-color: #2d5af1;
+      color: $primary;
+      border-bottom-color: $primary;
     }
   }
 

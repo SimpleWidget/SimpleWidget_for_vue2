@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-interface MessageProps {
-  message?: string | object;
-  type?: 'default' | 'primary' | 'success' | 'danger' | 'warning';
-  close?: boolean;
-  duration?: number;
-  round?: boolean;
-  placement?: 'top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right';
-}
-
 export default Vue.extend({
   name: 'SMessage',
   props: {

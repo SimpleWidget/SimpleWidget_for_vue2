@@ -1,7 +1,9 @@
+@import './common/base.scss';
+
 .sw-calendar {
   width: 320px;
   padding: 16px;
-  background: #fff;
+  background: $white;
   border: 1px solid #e8e8e8;
   border-radius: 8px;
 
@@ -68,7 +70,7 @@
     }
 
     &--other {
-      color: #e0e0e0;
+      color: $hoverDefault;
       cursor: default;
 
       &:hover {
@@ -77,17 +79,17 @@
     }
 
     &--today {
-      background: #e6f0ff;
-      color: #2d5af1;
+      background: $lightPrimary;
+      color: $primary;
       font-weight: 500;
     }
 
     &--selected {
-      background: #2d5af1;
-      color: #fff;
+      background: $primary;
+      color: $white;
 
       &:hover {
-        background: #2d5af1;
+        background: $primary;
       }
     }
   }

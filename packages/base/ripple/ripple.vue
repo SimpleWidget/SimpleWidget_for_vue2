@@ -1,15 +1,6 @@
 <script lang="ts">
 import Vue from 'vue';
 
-type FightingType = 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
-
-interface RippleProps {
-  ripplesColor?: string;
-  duration?: number;
-  type?: FightingType;
-  disabled?: boolean;
-}
-
 export default Vue.extend({
   name: 'SRipple',
   props: {
@@ -29,6 +20,14 @@ export default Vue.extend({
     disabled: {
       type: Boolean,
       default: false
+    },
+    startOpacity: {
+      type: Number,
+      default: 0.6
+    },
+    endOpacity: {
+      type: Number,
+      default: 0
     }
   },
   data() {
@@ -60,6 +59,11 @@ export default Vue.extend({
       rippleEl.style.left = `${x}px`;
       rippleEl.style.top = `${y}px`;
       rippleEl.style.background = ripplesColor;
+      // The opacities and the duration are handed over to the animation through
+      // CSS custom properties, so that they are actually honoured.
+      rippleEl.style.setProperty('--sw-ripple-start-opacity', String(this.startOpacity));
+      rippleEl.style.setProperty('--sw-ripple-end-opacity', String(this.endOpacity));
+      rippleEl.style.setProperty('--sw-ripple-duration', `${this.duration}ms`);
 
       if (this.rippleRef) {
         this.rippleRef.appendChild(rippleEl);

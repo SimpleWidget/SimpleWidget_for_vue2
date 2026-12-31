@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-dropdown {
   position: relative;
   display: inline-block;
@@ -11,7 +13,7 @@
     top: 100%;
     left: 0;
     min-width: 120px;
-    background: #fff;
+    background: $white;
     border: 1px solid #eee;
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
