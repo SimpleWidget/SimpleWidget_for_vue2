@@ -135,6 +135,82 @@ down while typing.
 </template>
 ```
 
+### Tree
+
+```vue
+<template>
+  <STree
+    :data="treeData"
+    show-checkbox
+    default-expand-all
+    @select="onSelect"
+    @check="onCheck"
+    @toggle="onToggle"
+  />
+</template>
+```
+
+A node is identified by its `key` field, falling back to its `label` when
+`key` is missing. Checking a node checks all of its descendants.
+
+| Prop                 | Type       | Default | Description                          |
+| -------------------- | ---------- | ------- | ------------------------------------ |
+| `data`               | `TreeNodeData[]` | `[]` | the nodes that are rendered     |
+| `showCheckbox`       | `boolean`  | `false` | renders a checkbox per node         |
+| `defaultExpandAll`   | `boolean`  | `false` | expands every node on the first render |
+| `checkedKeys`        | `string[]` | –       | the checked keys (controlled)        |
+| `defaultCheckedKeys` | `string[]` | `[]`    | the initially checked keys           |
+| `expandedKeys`       | `string[]` | –       | the expanded keys (controlled)       |
+| `defaultExpandedKeys`| `string[]` | `[]`    | the initially expanded keys          |
+
+| Event                  | Payload                            | Description                     |
+| ---------------------- | ---------------------------------- | ------------------------------- |
+| `select`               | `(node: TreeNodeData)`             | a node was clicked              |
+| `check`                | `(node: TreeNodeData, checked)`    | a checkbox was toggled          |
+| `toggle`               | `(key: string, expanded: boolean)` | a node was expanded or collapsed |
+| `update:checkedKeys`   | `(keys: string[])`                 | the checked keys changed        |
+| `update:expandedKeys`  | `(keys: string[])`                 | the expanded keys changed       |
+
+### Upload
+
+```vue
+<template>
+  <SUpload :limit="3" @change="onChange" @exceed="onExceed" @remove="onRemove" />
+</template>
+```
+
+Files past the `limit` are rejected, an `exceed` event is emitted. The preview
+object URLs are revoked when a file is removed and when the component is
+destroyed.
+
+| Event    | Payload                        | Description                     |
+| -------- | ------------------------------ | ------------------------------- |
+| `change` | `(files: File[])`              | the accepted files              |
+| `exceed` | `(files: File[], limit: number)` | the rejected files and the limit |
+| `remove` | `(url: string, index: number)` | a file was removed              |
+
+### Pagination
+
+```vue
+<template>
+  <SPagination
+    :total="120"
+    :page-size="10"
+    :page-select="[10, 20, 50]"
+    show-jump-search
+    @change="onChange"
+    @size-change="onSizeChange"
+  />
+</template>
+```
+
+| Event              | Payload         | Description             |
+| ------------------ | --------------- | ----------------------- |
+| `update:current`   | `(page: number)`| the current page changed |
+| `update:pageSize`  | `(size: number)`| the page size changed    |
+| `change`           | `(page: number)`| the current page changed |
+| `sizeChange`       | `(size: number)`| the page size changed    |
+
 ### Dialog, Confirm box, Message and Notification
 
 ```ts
@@ -146,6 +222,22 @@ showNotification({ title: 'Title', message: 'Body', type: 'primary' });
 
 The toasts are rendered with the components themselves, the content is never
 interpreted as markup.
+
+The confirm box receives its callbacks as props, it does not emit `confirm` or
+`cancel`:
+
+```vue
+<template>
+  <SConfirmBox
+    :show.sync="visible"
+    title="Are you sure?"
+    content="This action cannot be undone."
+    :on-confirm="onConfirm"
+    :on-cancel="onCancel"
+    :on-close="onClose"
+  />
+</template>
+```
 
 ## Components
 

@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+The API of the package is aligned with the cross framework specification
+(`docs/guide/api-consistency.md`), the Vue 3 implementation is the reference.
+
+### Added
+
+- `Tree` emits `toggle` with `(key, expanded)`, `update:checkedKeys` and
+  `update:expandedKeys`.
+- `Tree` accepts the `expandedKeys` and `defaultExpandedKeys` props, the
+  expansion state can be controlled from the outside.
+- `Tree` shares the node key rules and the expansion state between the data
+  driven nodes and the `STreeNode` children, the state is provided as getters
+  because Vue 2 evaluates `provide()` only once.
+
+### Changed
+
+- **Breaking:** `Upload` renamed its `limit` event to `exceed`. The payload is
+  now `(files: File[], limit: number)` — the rejected files and the limit —
+  instead of the number of already selected files.
+- **Breaking:** `Upload` emits `change` with the accepted files as a `File[]`
+  instead of the raw `FileList`.
+- **Breaking:** `Upload` emits `remove` with `(url: string, index: number)`.
+- **Breaking:** `Pagination` renamed its `pageSizeChange` event to
+  `sizeChange`, the name has to match on every platform.
+- **Breaking:** `Tree` emits `check` with `(node, checked)` instead of the
+  array of the checked keys. The keys are reported by `update:checkedKeys`.
+- **Breaking:** `Tree` removed the `onCheck` prop, it duplicated the `check`
+  event.
+- **Breaking:** `ConfirmBox` no longer emits `confirm` and `cancel`, the
+  callbacks are passed as the `onConfirm` / `onCancel` / `onClose` props.
+- `Tree` checks all the descendants of a node, like the Vue 3 implementation.
+
 ## [0.1.0]
 
 ### Added
