@@ -73,6 +73,8 @@ import '../theme/icon.css';
 export { showMessage } from './base/message/index';
 export { showNotification } from './base/notification/index';
 
+export type { TreeNodeData } from './base/tree/types';
+
 export {
   SAlert,
   SAvatar,
