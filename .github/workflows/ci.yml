@@ -8,7 +8,6 @@ on:
 
 jobs:
   build:
-    name: Lint, typecheck, test and build
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +19,7 @@ jobs:
         with:
           version: 8
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -35,8 +34,21 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
+      - name: Unit tests
         run: pnpm test:run
 
       - name: Build
         run: pnpm build
+
+      - name: Verify the built package
+        run: |
+          test -f dist/simplewidget-for-vue2.es.js
+          test -f dist/simplewidget-for-vue2.umd.js
+          test -f dist/simplewidget-for-vue2.cjs
+          test -f dist/style.css
+          test -f dist/types/index.d.ts
+          test -f dist/assets/sw-icons.woff
+          # @font-face must be emitted exactly once
+          test "$(grep -o '@font-face' dist/style.css | wc -l)" -eq "1"
+          # the font file must really be in the output
+          grep -q 'sw-icons.woff' dist/style.css
