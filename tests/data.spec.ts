@@ -29,17 +29,52 @@ describe('SUpload', () => {
     expect(wrapper.emitted('change')).toBeTruthy();
   });
 
+  it('emits change with the accepted files', async () => {
+    const wrapper = mount(SUpload);
+
+    await selectFiles(wrapper, ['a.txt', 'b.txt']);
+
+    const files = wrapper.emitted('change')![0][0] as File[];
+    expect(Array.isArray(files)).toBe(true);
+    expect(files).toHaveLength(2);
+    expect(files[0]).toBeInstanceOf(File);
+    expect(files[0].name).toBe('a.txt');
+  });
+
   it('enforces the limit', async () => {
     const wrapper = mount(SUpload, { propsData: { limit: 1 } });
 
     await selectFiles(wrapper, ['a.txt', 'b.txt']);
 
     expect(wrapper.findAll('.sw-upload__item')).toHaveLength(1);
-    expect(wrapper.emitted('limit')).toBeTruthy();
+    expect(wrapper.emitted('exceed')).toBeTruthy();
+  });
+
+  it('emits exceed with the rejected files and the limit', async () => {
+    const wrapper = mount(SUpload, { propsData: { limit: 1 } });
+
+    await selectFiles(wrapper, ['a.txt', 'b.txt']);
+
+    const [files, limit] = wrapper.emitted('exceed')![0] as [File[], number];
+    expect(files).toHaveLength(1);
+    expect(files[0].name).toBe('b.txt');
+    expect(limit).toBe(1);
+  });
+
+  it('emits remove with the url and the index', async () => {
+    const wrapper = mount(SUpload);
+
+    await selectFiles(wrapper, ['a.txt', 'b.txt']);
+    await wrapper.findAll('.sw-upload__remove').at(1).trigger('click');
+
+    const [url, index] = wrapper.emitted('remove')![0] as [string, number];
+    expect(url).toBe('blob:mock-url');
+    expect(index).toBe(1);
   });
 
   it('revokes the object url when a file is removed', async () => {
     const wrapper = mount(SUpload);
+    (URL as any).revokeObjectURL.mockClear();
 
     await selectFiles(wrapper, ['a.txt']);
     expect((URL as any).revokeObjectURL).not.toHaveBeenCalled();
@@ -166,7 +201,7 @@ describe('SPagination', () => {
     await select.trigger('change');
 
     expect(wrapper.emitted('update:pageSize')).toEqual([[20]]);
-    expect(wrapper.emitted('pageSizeChange')).toEqual([[20]]);
+    expect(wrapper.emitted('sizeChange')).toEqual([[20]]);
     expect(wrapper.findAll('.sw-pagination__item')).toHaveLength(5);
   });
 });

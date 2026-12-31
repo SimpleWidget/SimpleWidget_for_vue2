@@ -62,7 +62,6 @@ export default Vue.extend({
         if (this.onConfirm) {
           await this.onConfirm();
         }
-        this.$emit('confirm');
       } finally {
         this.isLoading = false;
         this.handleClose();
@@ -74,7 +73,6 @@ export default Vue.extend({
         if (this.onCancel) {
           await this.onCancel();
         }
-        this.$emit('cancel');
       } finally {
         this.isLoading = false;
         this.handleClose();

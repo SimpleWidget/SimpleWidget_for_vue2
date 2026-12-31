@@ -85,12 +85,33 @@ describe('SConfirmBox', () => {
     expect(wrapper.emitted('update:show')).toEqual([[false]]);
   });
 
-  it('emits cancel', async () => {
-    const wrapper = mount(SConfirmBox, { propsData: { show: true } });
+  it('calls the onCancel callback', async () => {
+    const onCancel = vi.fn();
+    const wrapper = mount(SConfirmBox, { propsData: { show: true, onCancel } });
 
     await wrapper.findAll('.sw-confirm-box__footer button').at(0).trigger('click');
 
-    expect(wrapper.emitted('cancel')).toBeTruthy();
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(wrapper.emitted('update:show')).toEqual([[false]]);
+  });
+
+  it('does not emit confirm or cancel', async () => {
+    const wrapper = mount(SConfirmBox, { propsData: { show: true } });
+
+    await wrapper.findAll('.sw-confirm-box__footer button').at(1).trigger('click');
+    await wrapper.findAll('.sw-confirm-box__footer button').at(0).trigger('click');
+
+    expect(wrapper.emitted('confirm')).toBeFalsy();
+    expect(wrapper.emitted('cancel')).toBeFalsy();
+  });
+
+  it('calls the onClose callback', async () => {
+    const onClose = vi.fn();
+    const wrapper = mount(SConfirmBox, { propsData: { show: true, onClose } });
+
+    await wrapper.find('.sw-confirm-box__close').trigger('click');
+
+    expect(onClose).toHaveBeenCalledTimes(1);
     expect(wrapper.emitted('update:show')).toEqual([[false]]);
   });
 });

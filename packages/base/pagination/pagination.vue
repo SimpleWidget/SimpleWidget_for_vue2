@@ -94,7 +94,7 @@ export default Vue.extend({
       if (Number.isNaN(size) || size <= 0) return;
       this.currentPageSize = size;
       this.$emit('update:pageSize', size);
-      this.$emit('pageSizeChange', size);
+      this.$emit('sizeChange', size);
       if (this.currentPage > this.totalPages) {
         this.handleClick(this.totalPages);
       }

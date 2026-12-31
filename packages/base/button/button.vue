@@ -25,7 +25,7 @@ export default Vue.extend({
     size: {
       type: String,
       default: 'middle',
-      validator: (val: string) => ['medium', 'large', 'small', 'mini', 'middle'].includes(val)
+      validator: (val: string) => ['large', 'small', 'mini', 'middle'].includes(val)
     },
     nativeType: {
       type: String,

@@ -49,14 +49,18 @@ export default Vue.extend({
       if (!files || !files.length) return;
 
       const all = Array.from(files);
+      // `limit` 为 0 表示不限制
       const remain = this.limit > 0 ? Math.max(this.limit - this.fileList.length, 0) : all.length;
       const accepted = all.slice(0, remain);
 
       if (accepted.length < all.length) {
-        this.$emit('limit', this.fileList.length);
+        // 被拒绝的文件 + 上限值
+        this.$emit('exceed', all.slice(accepted.length), this.limit);
       }
 
-      this.$emit('change', files);
+      if (accepted.length) {
+        this.$emit('change', accepted);
+      }
 
       accepted.forEach(file => {
         const url = URL.createObjectURL(file);
@@ -70,7 +74,8 @@ export default Vue.extend({
       const url = this.fileList[index];
       this.fileList.splice(index, 1);
       revoke(url);
-      this.$emit('remove', url);
+      // 被移除项的 url + 索引
+      this.$emit('remove', url, index);
     }
   },
   beforeDestroy() {
